@@ -5,8 +5,26 @@ const steps = [
   'Build your outfit',
   'Make it your own',
   'Review your look',
-  'Your results'
+  'Your results',
+  'Mastered Styles'
 ];
+
+const masteredStyles = (() => {
+  try {
+    return new Set(JSON.parse(localStorage.getItem('prostyle-mastered-styles') || '[]'));
+  } catch {
+    return new Set();
+  }
+})();
+
+function saveMasteredStyle(name) {
+  masteredStyles.add(name);
+  try {
+    localStorage.setItem('prostyle-mastered-styles', JSON.stringify([...masteredStyles]));
+  } catch {
+    // Keep the current-session record if browser storage is unavailable.
+  }
+}
 
 const state = {
   step: 0,
@@ -16,9 +34,12 @@ const state = {
   bottom: null,
   layer: null,
   shoes: null,
-  palette: null,
   accessories: null,
-  bag: null
+  bag: null,
+  pieceColors: {},
+  activeColorPiece: null,
+  accessoriesIndex: 0,
+  bagIndex: 0
 };
 const categories = [
   ['Business formal', '◆', 'A matching suit or equivalent, formal shoes, and restrained finishing touches.'],
@@ -71,13 +92,6 @@ const choices = {
     ['Casual sneakers', 'Sportier everyday sneakers'],
     ['Sandals', 'Open and relaxed']
   ],
-  palette: [
-    ['Classic neutrals', 'Navy · cream · charcoal'],
-    ['Soft contrast', 'Sage · ivory · taupe'],
-    ['Bright accent', 'One lively color, grounded neutrals'],
-    ['Bold mix', 'Several confident colors'],
-    ['Clashing mix', 'Colors compete without a plan']
-  ],
   accessories: [
     ['Subtle jewelry', 'One or two understated pieces'],
     ['Classic watch', 'A simple, polished detail'],
@@ -99,17 +113,8 @@ const icons = {
   bottom: ['▥', '▱', '▤'],
   layer: ['▧', '◩', '◫'],
   shoes: ['⌁', '◡', '▱'],
-  palette: ['◐', '◒', '◉'],
   accessories: ['✧', '◷', '○'],
   bag: ['▰', '▱', '▣']
-};
-
-const colorMap = {
-  'Classic neutrals': ['#e6e2d9', '#34443c', '#303a35'],
-  'Soft contrast': ['#e9eadf', '#788b78', '#7c8174'],
-  'Bright accent': ['#fff0c5', '#2f6dcc', '#26364a'],
-  'Bold mix': ['#f1e7dd', '#d83f78', '#31445a'],
-  'Clashing mix': ['#f27445', '#602c91', '#149b83']
 };
 
 const weights = {
@@ -117,9 +122,8 @@ const weights = {
   bottom: 15,
   layer: 15,
   shoes: 20,
-  palette: 15,
-  accessories: 10,
-  bag: 10
+  accessories: 17,
+  bag: 18
 };
 
 const dressNames = ['Sheath dress', 'Midi dress', 'Wrap dress', 'Shirt dress'];
@@ -130,7 +134,6 @@ const rubric = {
     bottom: [['Suit trousers', 'No separate bottom (dress)'], []],
     layer: [['Matching suit jacket'], ['Structured blazer']],
     shoes: [['Oxfords', 'Formal heels'], ['Leather loafers']],
-    palette: [['Classic neutrals'], ['Soft contrast']],
     accessories: [['Subtle jewelry', 'Classic watch', 'Simple tie'], ['No accessories']],
     bag: [['Structured briefcase', 'Structured tote'], ['Compact satchel', 'No bag']]
   },
@@ -139,7 +142,6 @@ const rubric = {
     bottom: [['Suit trousers', 'Pencil skirt', 'No separate bottom (dress)'], ['Midi skirt']],
     layer: [['Matching suit jacket', 'Structured blazer'], ['Fine-knit cardigan', 'Cardigan']],
     shoes: [['Oxfords', 'Formal heels', 'Leather loafers'], ['Ballet flats', 'Dress boots']],
-    palette: [['Classic neutrals', 'Soft contrast'], ['Bright accent']],
     accessories: [['Subtle jewelry', 'Classic watch', 'Simple tie'], ['Statement jewelry', 'No accessories']],
     bag: [['Structured briefcase', 'Structured tote', 'Compact satchel'], ['Canvas backpack', 'No bag']]
   },
@@ -148,7 +150,6 @@ const rubric = {
     bottom: [['Midi skirt', 'Chinos', 'No separate bottom (dress)'], ['Suit trousers', 'Pencil skirt', 'Skinny jeans']],
     layer: [['Structured blazer', 'Fine-knit cardigan', 'Cardigan', 'No layer'], ['Matching suit jacket', 'Denim jacket']],
     shoes: [['Leather loafers', 'Ballet flats', 'Clean sneakers'], ['Oxfords', 'Formal heels', 'Dress boots']],
-    palette: [['Classic neutrals', 'Soft contrast', 'Bright accent'], ['Bold mix']],
     accessories: [['Subtle jewelry', 'Classic watch', 'Statement jewelry', 'No accessories'], ['Simple tie']],
     bag: [['Structured tote', 'Compact satchel', 'Canvas backpack', 'No bag'], ['Structured briefcase']]
   },
@@ -157,7 +158,6 @@ const rubric = {
     bottom: [['Chinos', 'Skinny jeans', 'Midi skirt', 'No separate bottom (dress)'], ['Suit trousers', 'Pencil skirt', 'Wide-leg jeans']],
     layer: [['Structured blazer', 'Fine-knit cardigan', 'Cardigan', 'Denim jacket', 'No layer'], ['Matching suit jacket']],
     shoes: [['Leather loafers', 'Ballet flats', 'Dress boots', 'Clean sneakers'], ['Oxfords', 'Formal heels', 'Casual sneakers']],
-    palette: [['Soft contrast', 'Bright accent', 'Bold mix'], ['Classic neutrals']],
     accessories: [['Subtle jewelry', 'Classic watch', 'Statement jewelry', 'No accessories'], ['Simple tie']],
     bag: [['Compact satchel', 'Structured tote', 'Canvas backpack', 'No bag'], ['Structured briefcase']]
   },
@@ -166,14 +166,12 @@ const rubric = {
     bottom: [['Chinos', 'Skinny jeans', 'Wide-leg jeans', 'No separate bottom (dress)'], ['Suit trousers', 'Midi skirt', 'Joggers']],
     layer: [['Fine-knit cardigan', 'Cardigan', 'Denim jacket', 'No layer', 'Hoodie'], ['Structured blazer', 'Matching suit jacket']],
     shoes: [['Leather loafers', 'Ballet flats', 'Clean sneakers', 'Casual sneakers'], ['Oxfords', 'Formal heels', 'Dress boots']],
-    palette: [['Classic neutrals', 'Soft contrast', 'Bright accent', 'Bold mix'], []],
     accessories: [['Subtle jewelry', 'Classic watch', 'Statement jewelry', 'No accessories'], ['Simple tie']],
     bag: [['Canvas backpack', 'Compact satchel', 'Structured tote', 'No bag'], ['Structured briefcase']]
   }
 };
 
 const screen = document.querySelector('#screen');
-let toastTimer;
 
 function availableChoices(key) {
   let options = choices[key];
@@ -207,19 +205,14 @@ function nav() {
   document.querySelectorAll('.nav-item').forEach(button => {
     button.onclick = () => {
       const destination = Number(button.dataset.step);
-      if (destination <= state.step) go(destination);
-      else toast('Finish the current step to continue.');
+      if (destination <= state.step || destination === 7) go(destination);
     };
   });
 }
 
 function progress() {
-  const labels = [
-    'Your starting point', 'Choose your styling direction', 'Choose your dress code',
-    'Build the foundation', 'Add your personal touch', 'A closer look', 'Your style results'
-  ];
-  document.querySelector('#step-kicker').textContent = `STEP ${String(state.step + 1).padStart(2, '0')} OF 07`;
-  document.querySelector('#progress-label').textContent = labels[state.step];
+  document.querySelector('#progress-label')?.remove();
+  document.querySelector('#step-kicker').textContent = `STEP ${String(state.step + 1).padStart(2, '0')} OF ${String(steps.length).padStart(2, '0')}`;
   document.querySelector('#progress-fill').style.width = `${((state.step + 1) / steps.length) * 100}%`;
   document.querySelector('#crumb-step').textContent = steps[state.step].toUpperCase();
   nav();
@@ -232,12 +225,8 @@ function go(step) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function toast(message) {
-  const element = document.querySelector('#toast');
-  element.textContent = message;
-  element.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => element.classList.remove('show'), 2200);
+function goToMasteredStyles() {
+  go(7);
 }
 
 function intro() {
@@ -246,11 +235,21 @@ function intro() {
       <div class="eyebrow">A LITTLE MORE CONFIDENCE, EVERY DAY</div>
       <h1 class="title">Dress for the<br>room you're walking into.</h1>
       <p class="lede">Learn how to make thoughtful outfit choices for interviews, networking events, and the everyday workplace. No guesswork. Just practical guidance you can use.</p>
-      <div class="btn-row"><button class="btn btn-primary" onclick="go(1)">Start your first lesson <span aria-hidden="true">→</span></button></div>
-      <div class="micro-note">A quick, hands-on lesson · About 5 minutes</div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="go(1)">Start <span aria-hidden="true">→</span></button></div>
     </div>
-    <div class="intro-art"><div class="art-sun"></div><div class="intro-product-collage">${collagePiece('TOP', 'Formal shirt', 'hero-item')}${collagePiece('BOTTOM', 'Pencil skirt', 'hero-item')}${collagePiece('DRESS', 'Sheath dress', 'hero-item')}</div><div class="art-rail"><span>✳</span><span>◒</span><span>⌑</span></div><div class="art-caption">Learn it. Try it. Make it yours.</div></div>
+    <div class="intro-art"><div class="intro-product-collage">${collagePiece('Formal shirt', 'hero-item')}${collagePiece('Pencil skirt', 'hero-item')}${collagePiece('Sheath dress', 'hero-item')}</div><div class="art-caption">Learn it. Try it. Make it yours.</div></div>
   </div>`;
+}
+
+function masteredScreen() {
+  const mastered = categories.filter(([name]) => masteredStyles.has(name));
+  return `<section id="mastered-styles" class="mastered-section" aria-labelledby="mastered-heading">
+    <div class="mastered-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h2 id="mastered-heading">Mastered Styles</h2></div><span class="mastered-count">${mastered.length} of ${categories.length}</span></div>
+    ${mastered.length
+      ? `<div class="mastered-list">${mastered.map(([name, icon]) => `<div class="mastered-style"><span class="mastered-check">✓</span><span class="mastered-icon">${icon}</span><b>${name}</b></div>`).join('')}</div>`
+      : '<p class="mastered-empty">No styles have been mastered yet. Keep styling to become an expert!</p>'}
+  </section>
+  <div class="bottom-actions"><button class="text-btn" onclick="go(6)">← Back to Results</button><button class="btn btn-primary" onclick="restart()">Practice another dress code <span>→</span></button></div>`;
 }
 
 function styleScreen() {
@@ -283,37 +282,49 @@ function categoryScreen() {
 
 function group(label, key, options, hint) {
   const iconList = icons[key] || ['◦'];
+  const showItemImages = ['top', 'bottom', 'layer', 'shoes', 'accessories', 'bag'].includes(key);
   return `<div class="choice-group">
     <div class="group-label"><b>${label}</b><span>${hint || 'Choose one'}</span></div>
-    <div class="choice-row">${options.map(([name, description], index) => `
-      <button class="choice ${state[key] === name ? 'selected' : ''}" aria-pressed="${state[key] === name}" onclick="pick('${key}','${name}')">
-        <span class="choice-emoji">${iconList[index % iconList.length]}</span>
+    <div class="choice-row">${options.map(([name, description], index) => {
+      const photo = showItemImages ? imagePath(name) : '';
+      const imageClass = showItemImages ? `choice-with-image ${photo ? '' : 'choice-image-missing'}` : '';
+      const visual = showItemImages
+        ? `${photo ? `<img class="choice-image" src="${photo}" alt="" onerror="this.hidden=true; this.closest('.choice').classList.add('choice-image-missing')">` : ''}<span class="choice-image-placeholder" aria-hidden="true">${iconList[index % iconList.length]}</span>`
+        : `<span class="choice-emoji">${iconList[index % iconList.length]}</span>`;
+      return `<button class="choice ${imageClass} ${state[key] === name ? 'selected' : ''}" aria-pressed="${state[key] === name}" onclick="pick('${key}','${name}')">
+        ${visual}
         <span class="choice-name">${name}</span>
-        <span class="choice-desc">${description}</span>
-      </button>`).join('')}
+        ${showItemImages ? '' : `<span class="choice-desc">${description}</span>`}
+      </button>`;
+    }).join('')}
     </div>
   </div>`;
 }
 
 function imagePath(name) {
   const uploadedPhotos = {
-    'Formal shirt': 'Formal Shirt.jpeg',
-    'Silk blouse': 'Silk Blouse.jpeg',
-    'Fine-knit top': 'Fine-Knit Top.jpeg',
-    'Knit top': 'Fine-Knit Top.jpeg',
-    'Polo shirt': 'Polo Shirt.jpeg',
-    'Plain T-shirt': 'Plain T-Shirt.jpeg',
-    'Graphic T-shirt': 'Graphic T-Shirt.jpeg',
-    'Pencil skirt': 'Pencil Skirt.jpeg',
-    'Sheath dress': 'Sheath Dress.jpeg',
-    'Midi dress': 'Midi Dress.jpeg',
-    'Wrap dress': 'Wrap Dress.jpeg',
-    'Shirt dress': 'Shirt Dress.jpeg'
+    'Formal shirt': 'Formal Shirt Background Removed.png',
+    'Silk blouse': 'Silk Blouse Background Removed.png',
+    'Fine-knit top': 'Fine-Knit Top Background Removed.png',
+    'Knit top': 'Fine-Knit Top Background Removed.png',
+    'Polo shirt': 'Polo Shirt Background Removed.png',
+    'Plain T-shirt': 'Plain T-Shirt Background Removed.png',
+    'Graphic T-shirt': 'Graphic T-Shirt Background Removed.png',
+    'Pencil skirt': 'Pencil Skirt Background Removed.png',
+    'Midi skirt': 'Midi Skirt Background Removed.png',
+    Chinos: 'Chinos Background Removed.png',
+    'Skinny jeans': 'Skinny Jeans Background Removed.png',
+    'Wide-leg jeans': 'Wide-Leg Jeans Background Removed.png',
+    Joggers: 'Joggers Background Removed.png',
+    'Sheath dress': 'Sheath Dress Background Removed.png',
+    'Midi dress': 'Midi Dress Background Removed.png',
+    'Wrap dress': 'Wrap Dress Background Removed.png',
+    'Shirt dress': 'Shirt Dress Background Removed.png'
   };
 
   if (name === 'Suit trousers') {
     if (state.style === 'Feminine styling') {
-      return encodeURI("Clothing Images/Women's Suit Trousers.jpeg");
+      return encodeURI("Clothing Images/Women's Suit Trousers Background Removed.png");
     }
     return '';
   }
@@ -323,33 +334,127 @@ function imagePath(name) {
   return '';
 }
 
-function collagePiece(label, name, className = '') {
+function collagePiece(name, className = '', colorKey = '') {
   if (!name) return '';
   const photo = imagePath(name);
-  return `<figure class="outfit-piece ${className}">
-    <div class="piece-photo ${photo ? '' : 'photo-missing'}">${photo ? `<img src="${photo}" alt="${name}" onerror="this.style.display='none'; this.parentElement.classList.add('photo-missing')">` : ''}<span class="photo-placeholder" aria-hidden="true">Photo coming soon</span></div>
-    <figcaption><small>${label}</small><b>${name}</b></figcaption>
-  </figure>`;
+  const color = state.pieceColors[colorKey];
+  const imageStyle = color ? `style="filter:url(#tint-${colorKey})"` : '';
+  const filter = color ? `<svg class="tint-filter-defs" aria-hidden="true"><defs><filter id="tint-${colorKey}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${tintMatrix(color)}" /></filter></defs></svg>` : '';
+  return `<div class="outfit-piece ${className} ${photo ? '' : 'photo-missing'}">${photo
+    ? `<img src="${photo}" alt="${name}" ${imageStyle} onerror="this.style.display='none'; this.parentElement.classList.add('photo-missing')">`
+    : ''}<span class="photo-placeholder" ${color ? `style="color:${color}"` : ''} aria-hidden="true">Photo coming soon</span>${filter}</div>`;
 }
 
 function preview() {
   const isDress = dressNames.includes(state.top);
   const pieces = [
-    collagePiece(isDress ? 'DRESS' : 'TOP', state.top, isDress ? 'piece-dress' : 'piece-top'),
-    !isDress && state.bottom !== 'No separate bottom (dress)' ? collagePiece('BOTTOM', state.bottom, 'piece-bottom') : '',
-    state.layer !== 'No layer' ? collagePiece('LAYER', state.layer, 'piece-layer') : '',
-    collagePiece('SHOES', state.shoes, 'piece-shoes'),
-    state.accessories !== 'No accessories' ? collagePiece('ACCESSORY', state.accessories, 'piece-accessory') : '',
-    state.bag !== 'No bag' ? collagePiece('BAG', state.bag, 'piece-bag') : ''
+    collagePiece(state.top, isDress ? 'piece-dress' : 'piece-top', 'top'),
+    !isDress && state.bottom !== 'No separate bottom (dress)' ? collagePiece(state.bottom, 'piece-bottom', 'bottom') : '',
+    state.layer !== 'No layer' ? collagePiece(state.layer, 'piece-layer', 'layer') : '',
+    collagePiece(state.shoes, 'piece-shoes', 'shoes'),
+    state.accessories !== 'No accessories' ? collagePiece(state.accessories, 'piece-accessory', 'accessories') : '',
+    state.bag !== 'No bag' ? collagePiece(state.bag, 'piece-bag', 'bag') : ''
   ].filter(Boolean).join('');
-  const palette = state.palette ? colorMap[state.palette] : null;
-  const swatches = palette ? `<div class="collage-palette"><small>COLOR STORY · ${state.palette}</small><div>${palette.map(color => `<i style="background:${color}"></i>`).join('')}</div></div>` : '';
-
   return `<aside class="preview-card">
-    <div class="preview-top"><span>YOUR OUTFIT</span><span class="live-badge">LIVE COLLAGE</span></div>
-    <div class="outfit-collage">${pieces || '<div class="collage-empty">Choose clothing pieces to start your collage.</div>'}${swatches}</div>
+    <div class="preview-top"><span>YOUR OUTFIT</span></div>
+    <div class="outfit-collage">${pieces || '<div class="collage-empty">Choose clothing pieces to start your collage.</div>'}</div>
     <div class="look-caption"><b>${state.category}</b>${state.style}</div>
   </aside>`;
+}
+
+function tintMatrix(hex) {
+  const value = hex.replace('#', '');
+  const rgb = [0, 2, 4].map(index => parseInt(value.slice(index, index + 2), 16) / 255);
+  const luminance = [0.2126, 0.7152, 0.0722];
+  return [
+    ...rgb.flatMap(channel => [...luminance.map(weight => (channel * weight).toFixed(4)), '0', '0']),
+    '0', '0', '0', '1', '0'
+  ].join(' ');
+}
+
+function personalPiece(key, name, className = '') {
+  if (!name) return '';
+  const photo = imagePath(name);
+  const color = state.pieceColors[key];
+  const selected = state.activeColorPiece === key ? ' is-active' : '';
+  const image = photo
+    ? `<img id="piece-image-${key}" src="${photo}" alt="" ${color ? `style="filter:url(#tint-${key})"` : ''} onerror="this.hidden=true; this.nextElementSibling.hidden=false">`
+    : '';
+  const placeholder = `<span id="piece-placeholder-${key}" class="personal-piece-placeholder" ${photo ? 'hidden' : ''} ${color ? `style="color:${color}"` : ''}>${choiceIcon(key, name)}</span>`;
+  const filter = `<filter id="tint-${key}" color-interpolation-filters="sRGB"><feColorMatrix id="tint-matrix-${key}" type="matrix" values="${tintMatrix(color || '#ffffff')}" /></filter>`;
+  const picker = state.activeColorPiece === key
+    ? `<div class="inline-color-picker"><label for="color-input-${key}">COLOR</label><input id="color-input-${key}" type="color" value="${color || '#f4ca62'}" aria-label="Choose any color for ${name}" oninput="changePieceColor('${key}',this.value)"><code id="piece-color-value">${(color || '#f4ca62').toUpperCase()}</code></div>`
+    : '';
+  return `<div class="personal-piece-row ${className}${selected}">
+    <button class="personal-piece${selected}" type="button" aria-label="Change color of ${name}" aria-pressed="${Boolean(selected)}" onclick="selectColorPiece('${key}')">
+      ${image}${placeholder}<span class="personal-piece-name">${name}</span>
+      <svg class="tint-filter-defs" aria-hidden="true"><defs>${filter}</defs></svg>
+    </button>${picker}
+  </div>`;
+}
+
+function personalOutfit() {
+  const isDress = dressNames.includes(state.top);
+  return [
+    personalPiece('top', state.top, isDress ? 'piece-dress' : 'piece-top'),
+    !isDress && state.bottom !== 'No separate bottom (dress)' ? personalPiece('bottom', state.bottom, 'piece-bottom') : '',
+    state.layer && state.layer !== 'No layer' ? personalPiece('layer', state.layer, 'piece-layer') : '',
+    personalPiece('shoes', state.shoes, 'piece-shoes'),
+    state.accessories && state.accessories !== 'No accessories' ? personalPiece('accessories', state.accessories, 'piece-accessory') : '',
+    state.bag && state.bag !== 'No bag' ? personalPiece('bag', state.bag, 'piece-bag') : ''
+  ].filter(Boolean).join('');
+}
+
+function selectColorPiece(key) {
+  state.activeColorPiece = key;
+  render();
+}
+
+function personalRail(key, title) {
+  const options = availableChoices(key);
+  if (!options.length) return '';
+  const indexKey = `${key}Index`;
+  const savedIndex = Number.isInteger(state[indexKey]) ? state[indexKey] : 0;
+  const index = Math.min(savedIndex, options.length - 1);
+  const [name] = options[index];
+  const selected = state[key] === name;
+  return `<aside class="personal-rail">
+    <h2>${title}</h2>
+    <button class="rail-arrow" type="button" aria-label="Previous ${title.toLowerCase()} choice" onclick="scrollPersonalChoices('${key}',-1)">⌃</button>
+    <button class="rail-option ${selected ? 'selected' : ''}" type="button" aria-pressed="${selected}" onclick="pick('${key}','${name}')">
+      <span class="rail-option-image">${choiceIcon(key, name)}</span>
+      <span class="rail-option-name">${name}</span>
+      <small>${selected ? 'On your outfit' : 'Add to outfit'}</small>
+    </button>
+    <button class="rail-arrow" type="button" aria-label="Next ${title.toLowerCase()} choice" onclick="scrollPersonalChoices('${key}',1)">⌄</button>
+    <span class="rail-count">${index + 1} / ${options.length}</span>
+  </aside>`;
+}
+
+function choiceIcon(key, name) {
+  const iconList = icons[key] || ['◦'];
+  const index = Math.max(0, availableChoices(key).findIndex(([option]) => option === name));
+  return iconList[index % iconList.length];
+}
+
+function scrollPersonalChoices(key, direction) {
+  const options = availableChoices(key);
+  const indexKey = `${key}Index`;
+  const current = Number.isInteger(state[indexKey]) ? state[indexKey] : 0;
+  state[indexKey] = (current + direction + options.length) % options.length;
+  render();
+}
+
+function changePieceColor(key, color) {
+  state.pieceColors[key] = color;
+  const matrix = document.querySelector(`#tint-matrix-${key}`);
+  if (matrix) matrix.setAttribute('values', tintMatrix(color));
+  const image = document.querySelector(`#piece-image-${key}`);
+  if (image) image.style.filter = `url(#tint-${key})`;
+  const placeholder = document.querySelector(`#piece-placeholder-${key}`);
+  if (placeholder) placeholder.style.color = color;
+  const value = document.querySelector('#piece-color-value');
+  if (value) value.textContent = color.toUpperCase();
 }
 
 function tip() {
@@ -378,30 +483,32 @@ function build() {
 
 function continueToPersonal() {
   const missing = ['top', 'bottom', 'layer', 'shoes'].filter(key => !state[key]);
-  if (missing.length) {
-    toast('Choose an option for each clothing and shoe group first.');
-    return;
-  }
+  if (missing.length) return;
   go(4);
 }
 
 function personal() {
+  const pieces = [
+    ['top', state.top], ['bottom', state.bottom], ['layer', state.layer],
+    ['shoes', state.shoes], ['accessories', state.accessories], ['bag', state.bag]
+  ].filter(([key, name]) => name && (key !== 'bottom' || !dressNames.includes(state.top)) && !['No separate bottom (dress)', 'No layer', 'No accessories', 'No bag'].includes(name));
+  if (state.activeColorPiece && !pieces.some(([key]) => key === state.activeColorPiece)) state.activeColorPiece = null;
   return `<div class="eyebrow">STEP 2 OF 3 · COLOR AND FINISHING TOUCHES</div>
-    <div class="section-head"><div><h1 class="title">Finish your look.</h1><p class="lede">Colors, accessories, and bags also affect how well the outfit fits the dress code.</p></div></div>
-    <div class="builder-layout"><div class="builder-panel">
-      ${group('COLOR DIRECTION', 'palette', availableChoices('palette'), 'Choose one')}
-      ${group('ACCESSORIES', 'accessories', availableChoices('accessories'), 'Choose one')}
-      ${group('BAG', 'bag', availableChoices('bag'), 'Choose one')}
-    </div>${preview()}</div>
+    <div class="section-head"><div><h1 class="title">Make it your own.</h1><p class="lede">Choose an accessory or bag, then click an outfit piece to change its color.</p></div></div>
+    <div class="personal-layout">
+      ${personalRail('accessories', 'ACCESSORIES')}
+      <section class="personal-stage" aria-label="Your outfit. Select a piece to change its color.">
+        <div class="personal-stage-label">YOUR OUTFIT <span>SELECT A PIECE TO RECOLOR</span></div>
+        <div class="personal-outfit">${personalOutfit()}</div>
+      </section>
+      ${personalRail('bag', 'BAGS')}
+    </div>
     <div class="bottom-actions"><button class="text-btn" onclick="go(3)">← Back to clothing</button><button class="btn btn-primary" onclick="continueToReview()">Review my look <span>→</span></button></div>`;
 }
 
 function continueToReview() {
-  const missing = ['palette', 'accessories', 'bag'].filter(key => !state[key]);
-  if (missing.length) {
-    toast('Choose a color direction, accessory, and bag option first.');
-    return;
-  }
+  const missing = ['accessories', 'bag'].filter(key => !state[key]);
+  if (missing.length) return;
   go(5);
 }
 
@@ -413,10 +520,13 @@ function review() {
     ['▥', 'Bottom', state.bottom, 3],
     ['▧', 'Layer', state.layer, 3],
     ['⌁', 'Shoes', state.shoes, 3],
-    ['◐', 'Color direction', state.palette, 4],
     ['✧', 'Accessories', state.accessories, 4],
     ['▰', 'Bag', state.bag, 4]
   ];
+  const customColors = Object.entries(state.pieceColors)
+    .map(([key, color]) => `${key}: ${color.toUpperCase()}`)
+    .join(' · ');
+  if (customColors) rows.splice(6, 0, ['◉', 'Custom piece colors', customColors, 4]);
   return `<div class="eyebrow">STEP 3 OF 3 · BEFORE YOUR FEEDBACK</div>
     <div class="section-head"><div><h1 class="title">Review your choices.</h1><p class="lede">Check your outfit before scoring it against ${state.category.toLowerCase()} guidelines.</p></div></div>
     <div class="review-grid"><div class="review-list">${rows.map(([icon, label, value, destination]) => `
@@ -461,10 +571,11 @@ function results() {
   const evaluations = evaluate();
   const score = evaluations.reduce((total, item) => total + item.points, 0);
   const dressKeys = ['top', 'bottom', 'layer', 'shoes'];
-  const finishKeys = ['palette', 'accessories', 'bag'];
+  const finishKeys = ['accessories', 'bag'];
   const dressScore = evaluations.filter(item => dressKeys.includes(item.key)).reduce((sum, item) => sum + item.points, 0);
   const finishScore = evaluations.filter(item => finishKeys.includes(item.key)).reduce((sum, item) => sum + item.points, 0);
   const flagged = evaluations.filter(item => item.level !== 'correct').length;
+  if (score === 100) saveMasteredStyle(state.category);
   const title = score === 100 ? 'Every choice fits the dress code.' : 'Here’s what to adjust.';
   const nextStep = evaluations.find(item => item.level !== 'correct');
   const nextPractice = score === 100
@@ -477,7 +588,7 @@ function results() {
     </div>
     <div class="score-grid">
       <article class="score-card"><div class="score-card-top"><h3>Clothing and shoes</h3><span class="score-mark">${dressScore === 65 ? '✓' : '↗'}</span></div><strong>${dressScore} / 65</strong><p>Fit of your top, bottom, layer, and shoes.</p></article>
-      <article class="score-card"><div class="score-card-top"><h3>Color and finishing touches</h3><span class="score-mark">${finishScore === 35 ? '✓' : '↗'}</span></div><strong>${finishScore} / 35</strong><p>Palette, accessories, and bag for this dress code.</p></article>
+      <article class="score-card"><div class="score-card-top"><h3>Finishing touches</h3><span class="score-mark">${finishScore === 35 ? '✓' : '↗'}</span></div><strong>${finishScore} / 35</strong><p>Accessories and bag for this dress code.</p></article>
       <article class="score-card"><div class="score-card-top"><h3>Choices to revisit</h3><span class="score-mark">${flagged === 0 ? '✓' : '!'}</span></div><strong>${flagged}</strong><p>${evaluations.filter(item => item.level === 'wrong').length} not a fit · ${evaluations.filter(item => item.level === 'partial').length} could work</p></article>
     </div>
     <div class="feedback-list" aria-label="Feedback for each outfit choice">
@@ -488,7 +599,7 @@ function results() {
       </div>`).join('')}
     </div>
     <div class="feedback-box"><div class="feedback-icon">✦</div><div><b>Your next practice idea</b><p>${nextPractice}</p></div></div>
-    <div class="score-actions"><button class="btn btn-primary" onclick="restart()">Practice another dress code <span>→</span></button><button class="btn btn-quiet" onclick="go(5)">Review my outfit</button></div>`;
+    <div class="score-actions"><button class="btn btn-primary" onclick="restart()">Practice another dress code <span>→</span></button><button class="btn btn-quiet" onclick="go(5)">Review my outfit</button><button class="btn btn-quiet" onclick="goToMasteredStyles()">Mastered Styles</button></div>`;
 }
 
 function restart() {
@@ -498,16 +609,25 @@ function restart() {
   state.bottom = null;
   state.layer = null;
   state.shoes = null;
-  state.palette = null;
   state.accessories = null;
   state.bag = null;
+  state.pieceColors = {};
+  state.activeColorPiece = null;
+  state.accessoriesIndex = 0;
+  state.bagIndex = 0;
   progress();
   render();
 }
 
 function pick(key, value) {
   const previousTop = state.top;
+  if (key === 'style') state.pieceColors = {};
+  if (['top', 'bottom', 'layer', 'shoes', 'accessories', 'bag'].includes(key) && state[key] !== value) delete state.pieceColors[key];
   state[key] = value;
+  if (key === 'accessories' || key === 'bag') {
+    const index = availableChoices(key).findIndex(([name]) => name === value);
+    if (index >= 0) state[`${key}Index`] = index;
+  }
   if (key === 'style') {
     for (const field of ['top', 'bottom', 'shoes']) {
       const available = availableChoices(field).map(([name]) => name);
@@ -521,7 +641,8 @@ function pick(key, value) {
 }
 
 function render() {
-  const screens = [intro, styleScreen, categoryScreen, build, personal, review, results];
+  const screens = [intro, styleScreen, categoryScreen, build, personal, review, results, masteredScreen];
+  screen.classList.toggle('wide-personal', state.step === 4);
   screen.innerHTML = screens[state.step]();
 }
 
