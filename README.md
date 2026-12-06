@@ -22,7 +22,7 @@ Selections update the outfit preview and feedback. Lesson progress and outfit da
 
 ## Clothing photo sources
 
-The outfit collage uses the matching photos in `Clothing Images/` when available. Uploaded tops, skirts, dresses, and feminine-style suit trousers are matched to their image files. Other choices show a “Photo coming soon” placeholder until a matching photo is added. The fallback photos in `assets/clothing/` are openly licensed and do not use a paid image API.
+The outfit collage uses the matching photos in `Clothing Images/` when available. Uploaded tops, skirts, dresses, and feminine-style suit trousers are matched to their image files. Other choices show a “Photo coming soon” placeholder until a matching photo is added.
 
 When adding more Gemini images, save them in `Clothing Images/` with the item name in the filename (for example, `Structured blazer.jpeg`) and tell Codex which option they represent if the filename differs from the app label.
 
