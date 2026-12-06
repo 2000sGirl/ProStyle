@@ -1,32 +1,32 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f5f3ee" />
-  <title>ProStyle — Dress with confidence</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProStyle — Workplace Styling Lesson</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="ProStyle home"><span class="brand-mark">P</span><span>prostyle<span class="brand-dot">.</span></span></a>
-      <div class="sidebar-label">YOUR LEARNING PATH</div>
-      <nav id="step-nav" aria-label="Learning steps"></nav>
-      <div class="sidebar-bottom"><div class="help-icon">?</div><div><strong>Style is a skill.</strong><p>Practice one look at a time.</p></div></div>
-    </aside>
-    <main class="main-area">
-      <header class="topbar"><div class="crumb">LEARNING STUDIO <span>/</span> <b id="crumb-step">THE BRIEF</b></div><div class="top-actions"><span class="streak"><span>✦</span> Your first session</span><div class="avatar">J</div></div></header>
-      <section class="workspace">
-        <div class="progress-row"><div class="progress-copy"><span id="step-kicker">STEP 01 OF 06</span><span id="progress-label">Your starting point</span></div><div class="progress-track"><div id="progress-fill"></div></div></div>
-        <div id="screen" class="screen" aria-live="polite"></div>
-      </section>
-    </main>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-dot"></span>ProStyle</div>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="step-kicker">STEP 01 OF 07</span>
+        <span id="progress-label">Your starting point</span>
+      </div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+    <div class="crumb" id="crumb-step">THE BRIEF</div>
   </div>
-  <div id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <nav id="step-nav" class="topbar-nav" aria-label="Lesson steps"></nav>
+</header>
+
+<main id="screen" class="shell"></main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
 </body>
 </html>
