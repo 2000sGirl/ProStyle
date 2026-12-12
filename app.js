@@ -42,11 +42,11 @@ const state = {
   bagIndex: 0
 };
 const categories = [
-  ['Business formal', '◆', 'A matching suit or equivalent, formal shoes, and restrained finishing touches.'],
-  ['Business professional', '▤', 'Tailored, coordinated pieces for traditional workplaces and interviews.'],
-  ['Business casual', '▧', 'Polished separates without the full formality of a suit.'],
-  ['Smart casual', '✳', 'A relaxed but intentional mix of polished and casual pieces.'],
-  ['Workplace casual', '⌂', 'Neat everyday clothing; norms vary from one team to another.']
+  ['Business formal', 'A matching suit or equivalent, formal shoes, and restrained finishing touches.'],
+  ['Business professional', 'Tailored, coordinated pieces for traditional workplaces and interviews.'],
+  ['Business casual', 'Polished separates without the full formality of a suit.'],
+  ['Smart casual', 'A relaxed but intentional mix of polished and casual pieces.'],
+  ['Workplace casual', 'Neat everyday clothing; norms vary from one team to another.']
 ];
 
 const choices = {
@@ -114,15 +114,6 @@ const choices = {
     ['Canvas backpack', 'Practical and relaxed'],
     ['No bag', 'Travel light']
   ]
-};
-
-const icons = {
-  top: ['▤', '◫', '▧'],
-  bottom: ['▥', '▱', '▤'],
-  layer: ['▧', '◩', '◫'],
-  shoes: ['⌁', '◡', '▱'],
-  accessories: ['✧', '◷', '○'],
-  bag: ['▰', '▱', '▣']
 };
 
 const weights = {
@@ -218,7 +209,7 @@ function availableChoices(key) {
 function nav() {
   document.querySelector('#step-nav').innerHTML = steps.map((step, index) => `
     <button class="nav-item ${state.step === index ? 'active' : ''} ${state.step > index ? 'done' : ''}" data-step="${index}">
-      <span class="nav-num">${state.step > index ? '✓' : String(index + 1).padStart(2, '0')}</span>
+      <span class="nav-num">${String(index + 1).padStart(2, '0')}</span>
       <span>${step}</span>
     </button>
   `).join('');
@@ -267,7 +258,7 @@ function masteredScreen() {
   return `<section id="mastered-styles" class="mastered-section" aria-labelledby="mastered-heading">
     <div class="mastered-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h2 id="mastered-heading">Mastered Styles</h2></div><span class="mastered-count">${mastered.length} of ${categories.length}</span></div>
     ${mastered.length
-      ? `<div class="mastered-list">${mastered.map(([name, icon]) => `<div class="mastered-style"><span class="mastered-check">✓</span><span class="mastered-icon">${icon}</span><b>${name}</b></div>`).join('')}</div>`
+      ? `<div class="mastered-list">${mastered.map(([name]) => `<div class="mastered-style"><b>${name}</b><span class="mastered-status">Mastered</span></div>`).join('')}</div>`
       : '<p class="mastered-empty">No styles have been mastered yet. Keep styling to become an expert!</p>'}
   </section>
   <div class="bottom-actions"><button class="text-btn" onclick="go(6)">← Back to Results</button><button class="btn btn-primary" onclick="restart()">Practice another dress code <span>→</span></button></div>`;
@@ -275,15 +266,15 @@ function masteredScreen() {
 
 function styleScreen() {
   const options = [
-    ['Masculine styling', '◒'],
-    ['Feminine styling', '◓'],
-    ['Gender-neutral styling', '◉']
+    'Masculine styling',
+    'Feminine styling',
+    'Gender-neutral styling'
   ];
   return `<div class="eyebrow">PERSONALIZE YOUR LESSON</div>
     <div class="section-head"><div><h1 class="title">How would you like to explore the looks?</h1></div></div>
-    <div class="category-grid">${options.map(([name, icon]) => `
+    <div class="category-grid">${options.map(name => `
       <button class="category-card ${state.style === name ? 'selected' : ''}" onclick="pick('style','${name}')">
-        <span class="card-check">✓</span><span class="category-icon">${icon}</span><h3>${name}</h3>
+        <h3>${name}</h3>
       </button>`).join('')}
     </div>
     <div class="bottom-actions"><button class="text-btn" onclick="go(0)">← Back</button><button class="btn btn-primary" onclick="go(2)">Choose a dress code <span>→</span></button></div>`;
@@ -292,9 +283,9 @@ function styleScreen() {
 function categoryScreen() {
   return `<div class="eyebrow">CHOOSE WHAT TO PRACTICE</div>
     <div class="section-head"><div><h1 class="title">Pick a dress code.</h1><p class="lede">Learn what fits each level of formality, then build a look and see how your choices score.</p></div><span class="scenario-tag">5 dress codes</span></div>
-    <div class="category-grid">${categories.map(([name, icon, description]) => `
+    <div class="category-grid">${categories.map(([name, description]) => `
       <button class="category-card ${state.category === name ? 'selected' : ''}" onclick="pick('category','${name}')">
-        <span class="card-check">✓</span><span class="category-icon">${icon}</span><h3>${name}</h3><p>${description}</p>
+        <h3>${name}</h3><p>${description}</p>
       </button>`).join('')}
     </div>
     <div class="scenario-band"><b>Dress code note</b> · Workplace expectations vary. The lesson scores against common guidelines; when in doubt, check your team’s norms.</div>
@@ -302,7 +293,6 @@ function categoryScreen() {
 }
 
 function group(label, key, options, hint) {
-  const iconList = icons[key] || ['◦'];
   const showItemImages = ['top', 'bottom', 'layer', 'shoes', 'accessories', 'bag'].includes(key);
   const hasSelection = Boolean(state[key]);
   return `<div class="choice-group">
@@ -312,8 +302,8 @@ function group(label, key, options, hint) {
       const photoClass = `outfit-photo-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
       const imageClass = showItemImages ? `choice-with-image ${photo ? '' : 'choice-image-missing'}` : '';
       const visual = showItemImages
-        ? `${photo ? `<img class="choice-image ${photoClass}" src="${photo}" alt="" onerror="this.hidden=true; this.closest('.choice').classList.add('choice-image-missing')">` : ''}<span class="choice-image-placeholder" aria-hidden="true">${iconList[index % iconList.length]}</span>`
-        : `<span class="choice-emoji">${iconList[index % iconList.length]}</span>`;
+        ? `${photo ? `<img class="choice-image ${photoClass}" src="${photo}" alt="" onerror="this.hidden=true; this.closest('.choice').classList.add('choice-image-missing')">` : ''}<span class="choice-image-placeholder" aria-hidden="true">Image unavailable</span>`
+        : '';
       return `<button class="choice ${imageClass} ${state[key] === name ? 'selected' : ''}" aria-pressed="${state[key] === name}" onclick="pick('${key}','${name}')">
         ${visual}
         <span class="choice-name">${name}</span>
@@ -513,7 +503,7 @@ function personalPiece(key, name, className = '') {
   const image = photo
     ? `<img id="piece-image-${key}" class="${photoClass}" src="${photo}" alt="" ${color ? `style="filter:url(#tint-${key})"` : ''} onerror="this.hidden=true; this.nextElementSibling.hidden=false">`
     : '';
-  const placeholder = `<span id="piece-placeholder-${key}" class="personal-piece-placeholder" ${photo ? 'hidden' : ''} ${color ? `style="color:${color}"` : ''}>${choiceIcon(key, name)}</span>`;
+  const placeholder = `<span id="piece-placeholder-${key}" class="personal-piece-placeholder" ${photo ? 'hidden' : ''} ${color ? `style="color:${color}"` : ''} aria-hidden="true"></span>`;
   const filter = `<filter id="tint-${key}" color-interpolation-filters="sRGB"><feColorMatrix id="tint-matrix-${key}" type="matrix" values="${tintMatrix(color || '#ffffff')}" /></filter>`;
   const picker = state.activeColorPiece === key
     ? `<div class="inline-color-picker"><label for="color-input-${key}">COLOR</label><input id="color-input-${key}" type="color" value="${color || '#f4ca62'}" aria-label="Choose any color for ${name}" oninput="changePieceColor('${key}',this.value)"><code id="piece-color-value">${(color || '#f4ca62').toUpperCase()}</code></div>`
@@ -565,7 +555,7 @@ function personalRail(key, title) {
     <div class="personal-rail-head"><h2>${title}</h2><button class="clear-choice" type="button" onclick="clearChoice('${key}')" ${hasSelection ? '' : 'disabled'}>Clear</button></div>
     <button class="rail-arrow" type="button" aria-label="Previous ${title.toLowerCase()} choice" data-rail-action="scroll" data-rail-key="${key}" data-rail-direction="-1">⌃</button>
     <button class="rail-option ${selected ? 'selected' : ''}" type="button" aria-pressed="${selected}" data-rail-action="select" data-rail-key="${key}" data-rail-value="${railValue}">
-      <span class="rail-option-image ${photo ? 'has-photo' : ''}">${photo ? `<img src="${photo}" alt="${name}">` : choiceIcon(key, name)}</span>
+      <span class="rail-option-image ${photo ? 'has-photo' : ''}">${photo ? `<img src="${photo}" alt="${name}">` : ''}</span>
       <span class="rail-option-name">${name}</span>
       <small>${key === 'accessories' && selected ? 'Remove from outfit' : selected ? 'On your outfit' : 'Add to outfit'}</small>
     </button>
@@ -573,12 +563,6 @@ function personalRail(key, title) {
     <span class="rail-count">${index + 1} / ${options.length}</span>
     ${selectedAccessories}
   </aside>`;
-}
-
-function choiceIcon(key, name) {
-  const iconList = icons[key] || ['◦'];
-  const index = Math.max(0, availableChoices(key).findIndex(([option]) => option === name));
-  return iconList[index % iconList.length];
 }
 
 function scrollPersonalChoices(key, direction) {
@@ -660,23 +644,23 @@ function continueToReview() {
 
 function review() {
   const rows = [
-    ['◎', 'Styling direction', state.style, 1],
-    ['◆', 'Dress code', state.category, 2],
-    ['▤', 'Top', state.top, 3],
-    ['▥', 'Bottom', state.bottom, 3],
-    ['▧', 'Layer', state.layer || 'None selected', 3],
-    ['⌁', 'Shoes', state.shoes, 3],
-    ['✧', 'Accessories', state.accessories?.length ? state.accessories.join(', ') : 'None selected', 4],
-    ['▰', 'Bag', state.bag, 4]
+    ['Styling direction', state.style, 1],
+    ['Dress code', state.category, 2],
+    ['Top', state.top, 3],
+    ['Bottom', state.bottom, 3],
+    ['Layer', state.layer || 'None selected', 3],
+    ['Shoes', state.shoes, 3],
+    ['Accessories', state.accessories?.length ? state.accessories.join(', ') : 'None selected', 4],
+    ['Bag', state.bag, 4]
   ];
   const customColors = Object.entries(state.pieceColors)
     .map(([key, color]) => `${key}: ${color.toUpperCase()}`)
     .join(' · ');
-  if (customColors) rows.splice(6, 0, ['◉', 'Custom piece colors', customColors, 4]);
+  if (customColors) rows.splice(6, 0, ['Custom piece colors', customColors, 4]);
   return `<div class="eyebrow">STEP 3 OF 3 · BEFORE YOUR FEEDBACK</div>
     <div class="section-head"><div><h1 class="title">Review your choices.</h1><p class="lede">Check your outfit before scoring it against ${state.category.toLowerCase()} guidelines.</p></div></div>
-    <div class="review-grid"><div class="review-list">${rows.map(([icon, label, value, destination]) => `
-      <div class="review-row"><div class="review-icon">${icon}</div><div><label>${label}</label><b>${value}</b></div><button class="edit-btn" onclick="go(${destination})">Edit</button></div>`).join('')}
+    <div class="review-grid"><div class="review-list">${rows.map(([label, value, destination]) => `
+      <div class="review-row"><div><label>${label}</label><b>${value}</b></div><button class="edit-btn" onclick="go(${destination})">Edit</button></div>`).join('')}
     </div><div>${preview()}</div></div>
     <div class="bottom-actions"><button class="text-btn" onclick="go(4)">← Keep styling</button><button class="btn btn-primary" onclick="go(6)">Score my outfit <span>→</span></button></div>`;
 }
@@ -692,13 +676,12 @@ function evaluate() {
       const level = fractions.every(fraction => fraction === 1) ? 'correct'
         : fractions.every(fraction => fraction > 0) ? 'partial' : 'wrong';
       const status = level === 'correct' ? 'Right for this dress code' : level === 'partial' ? 'Could work' : 'Not a fit';
-      const mark = level === 'correct' ? '✓' : level === 'partial' ? '△' : '×';
       const explanation = level === 'correct'
         ? `Each accessory is a strong match for ${state.category.toLowerCase()}.`
         : level === 'partial'
           ? `These accessories can work, though ${ideal[0]} is a more typical choice here.`
           : `One or more accessories are outside the expected range. Try ${ideal[0]} instead.`;
-      return { key, choice: selections.join(', '), level, points, weight: weights[key], status, mark, explanation };
+      return { key, choice: selections.join(', '), level, points, weight: weights[key], status, explanation };
     }
     const scoringChoice = key === 'layer' && !state.layer
       ? 'No layer'
@@ -709,18 +692,15 @@ function evaluate() {
     let level = 'wrong';
     let points = 0;
     let status = 'Not a fit';
-    let mark = '×';
 
     if (ideal.includes(scoringChoice)) {
       level = 'correct';
       points = weights[key];
       status = 'Right for this dress code';
-      mark = '✓';
     } else if (acceptable.includes(scoringChoice)) {
       level = 'partial';
       points = Math.round(weights[key] * 0.55);
       status = 'Could work';
-      mark = '△';
     }
 
     const explanation = level === 'correct'
@@ -729,7 +709,7 @@ function evaluate() {
         ? `This can work in some workplaces, but ${ideal[0]} is a more typical choice here.`
         : `Usually outside the expected range. Try ${ideal[0]} instead.`;
 
-    return { key, choice, level, points, weight: weights[key], status, mark, explanation };
+    return { key, choice, level, points, weight: weights[key], status, explanation };
   });
 }
 
@@ -753,18 +733,17 @@ function results() {
       <div><h1 class="title">${title}</h1><p class="lede">Each outfit choice was checked against ${state.category.toLowerCase()} guidelines. A perfect score requires every choice to be a strong fit.</p></div>
     </div>
     <div class="score-grid">
-      <article class="score-card"><div class="score-card-top"><h3>Clothing and shoes</h3><span class="score-mark">${dressScore === 65 ? '✓' : '↗'}</span></div><strong>${dressScore} / 65</strong><p>Fit of your top, bottom, layer, and shoes.</p></article>
-      <article class="score-card"><div class="score-card-top"><h3>Finishing touches</h3><span class="score-mark">${finishScore === 35 ? '✓' : '↗'}</span></div><strong>${finishScore} / 35</strong><p>Accessories and bag for this dress code.</p></article>
-      <article class="score-card"><div class="score-card-top"><h3>Choices to revisit</h3><span class="score-mark">${flagged === 0 ? '✓' : '!'}</span></div><strong>${flagged}</strong><p>${evaluations.filter(item => item.level === 'wrong').length} not a fit · ${evaluations.filter(item => item.level === 'partial').length} could work</p></article>
+      <article class="score-card"><div class="score-card-top"><h3>Clothing and shoes</h3></div><strong>${dressScore} / 65</strong><p>Fit of your top, bottom, layer, and shoes.</p></article>
+      <article class="score-card"><div class="score-card-top"><h3>Finishing touches</h3></div><strong>${finishScore} / 35</strong><p>Accessories and bag for this dress code.</p></article>
+      <article class="score-card"><div class="score-card-top"><h3>Choices to revisit</h3></div><strong>${flagged}</strong><p>${evaluations.filter(item => item.level === 'wrong').length} not a fit · ${evaluations.filter(item => item.level === 'partial').length} could work</p></article>
     </div>
     <div class="feedback-list" aria-label="Feedback for each outfit choice">
       ${evaluations.map(item => `<div class="feedback-row">
-        <span class="feedback-mark ${item.level}">${item.mark}</span>
         <div class="feedback-copy"><label>${item.key}</label><b>${item.choice}</b><p>${item.explanation}</p></div>
         <span class="feedback-status ${item.level}">${item.status}</span>
       </div>`).join('')}
     </div>
-    <div class="feedback-box"><div class="feedback-icon">✦</div><div><b>Your next practice idea</b><p>${nextPractice}</p></div></div>
+    <div class="feedback-box"><div><b>Your next practice idea</b><p>${nextPractice}</p></div></div>
     <div class="score-actions"><button class="btn btn-primary" onclick="restart()">Practice another dress code <span>→</span></button><button class="btn btn-quiet" onclick="go(5)">Review my outfit</button><button class="btn btn-quiet" onclick="goToMasteredStyles()">Mastered Styles</button></div>`;
 }
 

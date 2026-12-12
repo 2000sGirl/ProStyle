@@ -1,15 +1,16 @@
 :root {
-  --bg: #fff9eb;
-  --surface: #fffefa;
-  --surface-soft: #eaf1ff;
-  --ink: #26364a;
-  --muted: #667587;
-  --border: #e8e9e5;
-  --accent: #2f6dcc;
-  --accent-soft: #eaf1ff;
-  --warm: #f27445;
+  --bg: #ebded4;
+  --surface: #fbf9f7;
+  --surface-soft: #f2e9e3;
+  --ink: #02000d;
+  --navy: #07203f;
+  --muted: #536170;
+  --border: #d9aa90;
+  --accent: #07203f;
+  --accent-soft: #e6edf3;
+  --warm: #a65e46;
   --radius: 16px;
-  --shadow: 0 10px 30px rgba(30, 36, 33, 0.06);
+  --shadow: 0 10px 30px rgba(7, 32, 63, 0.08);
 }
 
 * {
@@ -61,13 +62,6 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.brand-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--warm);
 }
 
 .progress-wrap {
@@ -290,22 +284,18 @@ body {
   }
 }
 
-/* Square corners across the app; keep purposefully circular indicators and swatches. */
+/* Keep the app's chosen square-corner style consistent. */
 *,
 *::before,
 *::after {
   border-radius: 0 !important;
 }
 
-.brand-dot,
 .nav-num,
-.mastered-check,
-.card-check,
 .inline-color-picker input[type="color"],
 .inline-color-picker input::-webkit-color-swatch,
 .score-ring,
-.score-ring > div,
-.feedback-mark {
+.score-ring > div {
   border-radius: 50% !important;
 }
 
@@ -353,28 +343,25 @@ body {
 .mastered-style {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
   min-height: 54px;
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fffdf7;
+  background: var(--surface);
   color: var(--ink);
 }
 
-.mastered-check {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #e5f5e9;
-  color: #31804a;
-  font-size: 0.78rem;
-  font-weight: 800;
+.mastered-status {
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
 }
 
-.mastered-icon { color: var(--accent); }
 .mastered-style b { font-size: 0.84rem; }
 .mastered-empty { color: var(--muted); font-size: 0.9rem; }
 
@@ -396,12 +383,12 @@ body {
 
 .btn-primary {
   background: var(--warm);
-  color: #17273c;
-  box-shadow: 0 5px 14px #f2744528;
+  color: var(--surface);
+  box-shadow: 0 5px 14px rgba(166, 94, 70, 0.22);
 }
 
 .btn-primary:hover {
-  background: #e96538;
+  background: #8f4d39;
   transform: translateY(-1px);
 }
 
@@ -454,7 +441,7 @@ body {
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(38, 54, 74, 0.05);
+  box-shadow: 0 3px 10px rgba(7, 32, 63, 0.06);
   transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
 
@@ -541,39 +528,13 @@ body {
 }
 
 .category-card:hover {
-  border-color: #b7c4bd;
+  border-color: var(--warm);
   transform: translateY(-2px);
 }
 
 .category-card.selected {
   border-color: var(--accent);
   background: var(--accent-soft);
-}
-
-.card-check {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.category-card.selected .card-check {
-  opacity: 1;
-}
-
-.category-icon {
-  font-size: 1.4rem;
-  color: var(--accent);
 }
 
 .category-card h3 {
@@ -1041,12 +1002,6 @@ body {
   border-color: var(--accent);
 }
 
-.choice-emoji {
-  font-size: 1.1rem;
-  color: var(--accent);
-  margin-bottom: 2px;
-}
-
 .choice-name {
   font-weight: 700;
   font-size: 0.9rem;
@@ -1082,7 +1037,7 @@ body {
 }
 
 .live-badge {
-  background: #eaf1ff;
+  background: var(--accent-soft);
   color: var(--accent);
   padding: 3px 8px;
   border-radius: 999px;
@@ -1251,19 +1206,6 @@ body {
   border-bottom: none;
 }
 
-.review-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--surface-soft);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  flex-shrink: 0;
-}
-
 .review-row > div:nth-child(2) {
   flex: 1;
 }
@@ -1370,11 +1312,6 @@ body {
   font-size: 0.88rem;
 }
 
-.score-mark {
-  color: var(--accent);
-  font-weight: 800;
-}
-
 .score-card strong {
   display: block;
   margin: 12px 0 8px;
@@ -1396,7 +1333,7 @@ body {
 
 .feedback-row {
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   padding: 14px 18px;
@@ -1407,27 +1344,14 @@ body {
   border-bottom: 0;
 }
 
-.feedback-mark {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 800;
-}
-
-.feedback-mark.partial,
 .feedback-status.partial {
-  background: #fff0c5;
-  color: #694b00;
+  background: #ebded4;
+  color: #07203f;
 }
 
-.feedback-mark.wrong,
 .feedback-status.wrong {
-  background: #fce8e7;
-  color: #a3312b;
+  background: #f3e2dc;
+  color: #8f3d2f;
 }
 
 .feedback-copy label {
@@ -1467,17 +1391,6 @@ body {
   margin-bottom: 18px;
   background: var(--accent-soft);
   border-radius: var(--radius);
-}
-
-.feedback-icon {
-  width: 28px;
-  height: 28px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--accent);
 }
 
 .feedback-box p {
