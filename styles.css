@@ -756,6 +756,18 @@ body {
   font-size: 2rem;
 }
 
+.rail-option-image.has-photo {
+  width: 112px;
+  height: 112px;
+}
+
+.rail-option-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .rail-option-name {
   font-size: 0.82rem;
   font-weight: 700;
@@ -768,6 +780,29 @@ body {
   color: var(--muted);
   font-size: 0.68rem;
   text-align: center;
+}
+
+.selected-accessories {
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.selected-accessories > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.selected-accessory {
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  line-height: 1.2;
 }
 
 .personal-piece-row {

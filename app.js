@@ -34,7 +34,7 @@ const state = {
   bottom: null,
   layer: null,
   shoes: null,
-  accessories: null,
+  accessories: [],
   bag: null,
   pieceColors: {},
   activeColorPiece: null,
@@ -93,11 +93,19 @@ const choices = {
     ['Sandals', 'Open and relaxed']
   ],
   accessories: [
-    ['Subtle jewelry', 'One or two understated pieces'],
-    ['Classic watch', 'A simple, polished detail'],
-    ['Simple tie', 'A traditional finishing touch'],
-    ['Statement jewelry', 'A noticeable focal point'],
-    ['No accessories', 'Keep the look minimal']
+    ['Diamond Necklace', 'A classic jewelry accent'],
+    ['Formal Dress Belt', 'A refined finishing detail'],
+    ['Leather Bracelet', 'A simple leather accent'],
+    ['Leather Dress Belt', 'A polished leather belt'],
+    ["Men's Leather Watch", 'A classic leather-strap watch'],
+    ['Pearl Earrings', 'A timeless jewelry accent'],
+    ['Pink Lightning Earrings', 'A bold statement accessory'],
+    ['Pizza and Taco Tie', 'A playful printed tie'],
+    ['Smiley Bracelet', 'A colorful casual accent'],
+    ['Sports Watch', 'A practical everyday watch'],
+    ['Sterling Silver Cuff Links and Tie Bar', 'A coordinated formal set'],
+    ['Tie', 'A classic necktie'],
+    ["Women's Leather Watch", 'A classic leather-strap watch']
   ],
   bag: [
     ['Structured briefcase', 'A formal work bag'],
@@ -134,7 +142,7 @@ const rubric = {
     bottom: [['Suit trousers', 'No separate bottom (dress)'], []],
     layer: [['Matching suit jacket'], []],
     shoes: [['Oxfords', 'Formal heels'], ['Leather loafers']],
-    accessories: [['Subtle jewelry', 'Classic watch', 'Simple tie'], ['No accessories']],
+    accessories: [['Diamond Necklace', 'Formal Dress Belt', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Sterling Silver Cuff Links and Tie Bar', 'Tie', "Women's Leather Watch"], ['Leather Bracelet', 'Sports Watch', 'No accessories']],
     bag: [['Structured briefcase', 'Structured tote'], ['Compact satchel', 'No bag']]
   },
   'Business professional': {
@@ -142,7 +150,7 @@ const rubric = {
     bottom: [['Suit trousers', 'Pencil skirt', 'No separate bottom (dress)'], ['Midi skirt']],
     layer: [['Matching suit jacket'], ['Fine-knit cardigan', 'Cardigan']],
     shoes: [['Oxfords', 'Formal heels', 'Leather loafers'], ['Ballet flats', 'Dress boots']],
-    accessories: [['Subtle jewelry', 'Classic watch', 'Simple tie'], ['Statement jewelry', 'No accessories']],
+    accessories: [['Diamond Necklace', 'Formal Dress Belt', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Sterling Silver Cuff Links and Tie Bar', 'Tie', "Women's Leather Watch"], ['Leather Bracelet', 'Sports Watch', 'Pink Lightning Earrings', 'Smiley Bracelet', 'No accessories']],
     bag: [['Structured briefcase', 'Structured tote', 'Compact satchel'], ['Canvas backpack', 'No bag']]
   },
   'Business casual': {
@@ -150,7 +158,7 @@ const rubric = {
     bottom: [['Midi skirt', 'Chinos', 'No separate bottom (dress)'], ['Suit trousers', 'Pencil skirt', 'Skinny jeans', 'Straight-leg jeans']],
     layer: [['Fine-knit cardigan', 'Cardigan', 'No layer'], ['Matching suit jacket', 'Denim jacket']],
     shoes: [['Leather loafers', 'Ballet flats', 'Clean sneakers'], ['Oxfords', 'Formal heels', 'Dress boots']],
-    accessories: [['Subtle jewelry', 'Classic watch', 'Statement jewelry', 'No accessories'], ['Simple tie']],
+    accessories: [['Diamond Necklace', 'Formal Dress Belt', 'Leather Bracelet', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Sports Watch', "Women's Leather Watch", 'No accessories'], ['Pink Lightning Earrings', 'Smiley Bracelet', 'Sterling Silver Cuff Links and Tie Bar', 'Tie']],
     bag: [['Structured tote', 'Compact satchel', 'Canvas backpack', 'No bag'], ['Structured briefcase']]
   },
   'Smart casual': {
@@ -158,7 +166,7 @@ const rubric = {
     bottom: [['Chinos', 'Skinny jeans', 'Midi skirt', 'No separate bottom (dress)'], ['Suit trousers', 'Pencil skirt', 'Wide-leg jeans', 'Straight-leg jeans']],
     layer: [['Fine-knit cardigan', 'Cardigan', 'Denim jacket', 'No layer'], ['Matching suit jacket']],
     shoes: [['Leather loafers', 'Ballet flats', 'Dress boots', 'Clean sneakers'], ['Oxfords', 'Formal heels', 'Casual sneakers']],
-    accessories: [['Subtle jewelry', 'Classic watch', 'Statement jewelry', 'No accessories'], ['Simple tie']],
+    accessories: [['Diamond Necklace', 'Formal Dress Belt', 'Leather Bracelet', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Pink Lightning Earrings', 'Smiley Bracelet', 'Sports Watch', "Women's Leather Watch", 'No accessories'], ['Sterling Silver Cuff Links and Tie Bar', 'Tie']],
     bag: [['Compact satchel', 'Structured tote', 'Canvas backpack', 'No bag'], ['Structured briefcase']]
   },
   'Workplace casual': {
@@ -166,7 +174,7 @@ const rubric = {
     bottom: [['Chinos', 'Skinny jeans', 'Wide-leg jeans', 'Straight-leg jeans', 'No separate bottom (dress)'], ['Suit trousers', 'Midi skirt', 'Joggers']],
     layer: [['Fine-knit cardigan', 'Cardigan', 'Denim jacket', 'No layer', 'Hoodie'], ['Matching suit jacket']],
     shoes: [['Leather loafers', 'Ballet flats', 'Clean sneakers', 'Casual sneakers'], ['Oxfords', 'Formal heels', 'Dress boots']],
-    accessories: [['Subtle jewelry', 'Classic watch', 'Statement jewelry', 'No accessories'], ['Simple tie']],
+    accessories: [['Diamond Necklace', 'Formal Dress Belt', 'Leather Bracelet', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Sports Watch', "Women's Leather Watch", 'No accessories'], ['Pink Lightning Earrings', 'Smiley Bracelet', 'Sterling Silver Cuff Links and Tie Bar', 'Tie']],
     bag: [['Canvas backpack', 'Compact satchel', 'Structured tote', 'No bag'], ['Structured briefcase']]
   }
 };
@@ -182,6 +190,12 @@ function availableChoices(key) {
     options = options.filter(([name]) => dressNames.includes(state.top)
       ? name === 'No separate bottom (dress)'
       : name !== 'No separate bottom (dress)');
+  }
+  if (key === 'accessories' && state.style === 'Masculine styling') {
+    options = options.filter(([name]) => !['Diamond Necklace', 'Pearl Earrings', 'Pink Lightning Earrings', "Women's Leather Watch"].includes(name));
+  }
+  if (key === 'accessories' && state.style === 'Feminine styling') {
+    options = options.filter(([name]) => name !== "Men's Leather Watch");
   }
   if (state.style === 'Masculine styling') {
     const excluded = {
@@ -336,7 +350,20 @@ function imagePath(name) {
     'Leather loafers': 'Leather Loafers Background Removed.png',
     'Ballet flats': 'Ballet Flats Background Removed.png',
     'Dress boots': 'Dress Boots Background Removed.png',
-    'Clean sneakers': 'Clean Sneakers Background Removed.png'
+    'Clean sneakers': 'Clean Sneakers Background Removed.png',
+    'Diamond Necklace': 'Diamond Necklace Background Removed.png',
+    'Formal Dress Belt': 'Formal Dress Belt Background Removed.png',
+    'Leather Bracelet': 'Leather Bracelet Background Removed.png',
+    'Leather Dress Belt': 'Leather Dress Belt Background Removed.png',
+    "Men's Leather Watch": "Men's Leather Watch Background Removed.png",
+    'Pearl Earrings': 'Pearl Earrings Background Removed.png',
+    'Pink Lightning Earrings': 'Pink Lightning Earrings Background Removed.png',
+    'Pizza and Taco Tie': 'Pizza and Taco Tie Background Removed.png',
+    'Smiley Bracelet': 'Smiley Bracelet Background Removed.png',
+    'Sports Watch': 'Sports Watch Background Removed.png',
+    'Sterling Silver Cuff Links and Tie Bar': 'Sterling Silver Cuff Links and Tie Bar Background Removed.png',
+    'Tie': 'Tie Background Removed.png',
+    "Women's Leather Watch": "Women's Leather Watch Background Removed.png"
   };
 
   if (name === 'Matching suit jacket') {
@@ -446,6 +473,10 @@ function collagePiece(name, className = '', colorKey = '') {
     : ''}<span class="photo-placeholder" ${color ? `style="color:${color}"` : ''} aria-hidden="true">Photo coming soon</span>${filter}</div>`;
 }
 
+function accessoryColorKey(name) {
+  return `accessory-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+}
+
 function preview() {
   const isDress = dressNames.includes(state.top);
   const pieces = [
@@ -453,7 +484,7 @@ function preview() {
     collagePiece(state.top, isDress ? 'piece-dress' : 'piece-top', 'top'),
     !isDress && state.bottom !== 'No separate bottom (dress)' ? collagePiece(state.bottom, 'piece-bottom', 'bottom') : '',
     collagePiece(state.shoes, 'piece-shoes', 'shoes'),
-    state.accessories !== 'No accessories' ? collagePiece(state.accessories, 'piece-accessory', 'accessories') : '',
+    ...(state.accessories || []).map(name => collagePiece(name, 'piece-accessory', accessoryColorKey(name))),
     state.bag !== 'No bag' ? collagePiece(state.bag, 'piece-bag', 'bag') : ''
   ].filter(Boolean).join('');
   return `<aside class="preview-card">
@@ -502,7 +533,7 @@ function personalOutfit() {
     !isDress && state.bottom !== 'No separate bottom (dress)' ? personalPiece('bottom', state.bottom, 'piece-bottom') : '',
     state.layer && state.layer !== 'No layer' ? personalPiece('layer', state.layer, 'piece-layer') : '',
     personalPiece('shoes', state.shoes, 'piece-shoes'),
-    state.accessories && state.accessories !== 'No accessories' ? personalPiece('accessories', state.accessories, 'piece-accessory') : '',
+    ...(state.accessories || []).map(name => personalPiece(accessoryColorKey(name), name, 'piece-accessory')),
     state.bag && state.bag !== 'No bag' ? personalPiece('bag', state.bag, 'piece-bag') : ''
   ].filter(Boolean).join('');
 }
@@ -519,17 +550,28 @@ function personalRail(key, title) {
   const savedIndex = Number.isInteger(state[indexKey]) ? state[indexKey] : 0;
   const index = Math.min(savedIndex, options.length - 1);
   const [name] = options[index];
-  const selected = state[key] === name;
+  const selected = key === 'accessories'
+    ? (state.accessories || []).includes(name)
+    : state[key] === name;
+  const photo = imagePath(name);
+  const hasSelection = key === 'accessories'
+    ? (state.accessories || []).length > 0
+    : Boolean(state[key]);
+  const selectedAccessories = key === 'accessories' && state.accessories?.length
+    ? `<div class="selected-accessories"><b>In your outfit</b><span>${state.accessories.map(name => `<span class="selected-accessory">${name}</span>`).join('')}</span></div>`
+    : '';
+  const railValue = name.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   return `<aside class="personal-rail">
-    <div class="personal-rail-head"><h2>${title}</h2><button class="clear-choice" type="button" onclick="clearChoice('${key}')" ${state[key] ? '' : 'disabled'}>Clear</button></div>
-    <button class="rail-arrow" type="button" aria-label="Previous ${title.toLowerCase()} choice" onclick="scrollPersonalChoices('${key}',-1)">⌃</button>
-    <button class="rail-option ${selected ? 'selected' : ''}" type="button" aria-pressed="${selected}" onclick="pick('${key}','${name}')">
-      <span class="rail-option-image">${choiceIcon(key, name)}</span>
+    <div class="personal-rail-head"><h2>${title}</h2><button class="clear-choice" type="button" onclick="clearChoice('${key}')" ${hasSelection ? '' : 'disabled'}>Clear</button></div>
+    <button class="rail-arrow" type="button" aria-label="Previous ${title.toLowerCase()} choice" data-rail-action="scroll" data-rail-key="${key}" data-rail-direction="-1">⌃</button>
+    <button class="rail-option ${selected ? 'selected' : ''}" type="button" aria-pressed="${selected}" data-rail-action="select" data-rail-key="${key}" data-rail-value="${railValue}">
+      <span class="rail-option-image ${photo ? 'has-photo' : ''}">${photo ? `<img src="${photo}" alt="${name}">` : choiceIcon(key, name)}</span>
       <span class="rail-option-name">${name}</span>
-      <small>${selected ? 'On your outfit' : 'Add to outfit'}</small>
+      <small>${key === 'accessories' && selected ? 'Remove from outfit' : selected ? 'On your outfit' : 'Add to outfit'}</small>
     </button>
-    <button class="rail-arrow" type="button" aria-label="Next ${title.toLowerCase()} choice" onclick="scrollPersonalChoices('${key}',1)">⌄</button>
+    <button class="rail-arrow" type="button" aria-label="Next ${title.toLowerCase()} choice" data-rail-action="scroll" data-rail-key="${key}" data-rail-direction="1">⌄</button>
     <span class="rail-count">${index + 1} / ${options.length}</span>
+    ${selectedAccessories}
   </aside>`;
 }
 
@@ -592,7 +634,9 @@ function continueToPersonal() {
 function personal() {
   const pieces = [
     ['top', state.top], ['bottom', state.bottom], ['layer', state.layer],
-    ['shoes', state.shoes], ['accessories', state.accessories], ['bag', state.bag]
+    ['shoes', state.shoes],
+    ...(state.accessories || []).map(name => [accessoryColorKey(name), name]),
+    ['bag', state.bag]
   ].filter(([key, name]) => name && (key !== 'bottom' || !dressNames.includes(state.top)) && !['No separate bottom (dress)', 'No layer', 'No accessories', 'No bag'].includes(name));
   if (state.activeColorPiece && !pieces.some(([key]) => key === state.activeColorPiece)) state.activeColorPiece = null;
   return `<div class="eyebrow">STEP 2 OF 3 · COLOR AND FINISHING TOUCHES</div>
@@ -622,7 +666,7 @@ function review() {
     ['▥', 'Bottom', state.bottom, 3],
     ['▧', 'Layer', state.layer || 'None selected', 3],
     ['⌁', 'Shoes', state.shoes, 3],
-    ['✧', 'Accessories', state.accessories, 4],
+    ['✧', 'Accessories', state.accessories?.length ? state.accessories.join(', ') : 'None selected', 4],
     ['▰', 'Bag', state.bag, 4]
   ];
   const customColors = Object.entries(state.pieceColors)
@@ -641,8 +685,27 @@ function evaluate() {
   const profile = rubric[state.category];
   return Object.keys(weights).map(key => {
     const [ideal, acceptable] = profile[key];
-    const scoringChoice = key === 'layer' && !state.layer ? 'No layer' : state[key];
-    const choice = key === 'layer' && !state.layer ? 'No layer' : state[key] || 'Nothing selected';
+    if (key === 'accessories' && state.accessories?.length) {
+      const selections = state.accessories;
+      const fractions = selections.map(name => ideal.includes(name) ? 1 : acceptable.includes(name) ? 0.55 : 0);
+      const points = Math.round(weights[key] * fractions.reduce((sum, fraction) => sum + fraction, 0) / fractions.length);
+      const level = fractions.every(fraction => fraction === 1) ? 'correct'
+        : fractions.every(fraction => fraction > 0) ? 'partial' : 'wrong';
+      const status = level === 'correct' ? 'Right for this dress code' : level === 'partial' ? 'Could work' : 'Not a fit';
+      const mark = level === 'correct' ? '✓' : level === 'partial' ? '△' : '×';
+      const explanation = level === 'correct'
+        ? `Each accessory is a strong match for ${state.category.toLowerCase()}.`
+        : level === 'partial'
+          ? `These accessories can work, though ${ideal[0]} is a more typical choice here.`
+          : `One or more accessories are outside the expected range. Try ${ideal[0]} instead.`;
+      return { key, choice: selections.join(', '), level, points, weight: weights[key], status, mark, explanation };
+    }
+    const scoringChoice = key === 'layer' && !state.layer
+      ? 'No layer'
+      : key === 'accessories' && !(state.accessories || []).length ? 'No accessories' : state[key];
+    const choice = key === 'layer' && !state.layer
+      ? 'No layer'
+      : key === 'accessories' && !(state.accessories || []).length ? 'No accessories' : state[key] || 'Nothing selected';
     let level = 'wrong';
     let points = 0;
     let status = 'Not a fit';
@@ -712,7 +775,7 @@ function restart() {
   state.bottom = null;
   state.layer = null;
   state.shoes = null;
-  state.accessories = null;
+  state.accessories = [];
   state.bag = null;
   state.pieceColors = {};
   state.activeColorPiece = null;
@@ -723,6 +786,10 @@ function restart() {
 }
 
 function pick(key, value) {
+  if (key === 'accessories') {
+    toggleAccessory(value);
+    return;
+  }
   const previousTop = state.top;
   if (key === 'style') state.pieceColors = {};
   if (['top', 'bottom', 'layer', 'shoes', 'accessories', 'bag'].includes(key) && state[key] !== value) delete state.pieceColors[key];
@@ -732,9 +799,13 @@ function pick(key, value) {
     if (index >= 0) state[`${key}Index`] = index;
   }
   if (key === 'style') {
-    for (const field of ['top', 'bottom', 'shoes']) {
+    for (const field of ['top', 'bottom', 'shoes', 'accessories']) {
       const available = availableChoices(field).map(([name]) => name);
-      if (state[field] && !available.includes(state[field])) state[field] = null;
+      if (field === 'accessories') {
+        state.accessories = (state.accessories || []).filter(name => available.includes(name));
+      } else if (state[field] && !available.includes(state[field])) {
+        state[field] = null;
+      }
     }
   }
   if (key === 'top' && value !== previousTop && (dressNames.includes(value) || state.bottom === 'No separate bottom (dress)')) {
@@ -743,10 +814,31 @@ function pick(key, value) {
   render();
 }
 
+function toggleAccessory(name) {
+  const accessories = Array.isArray(state.accessories) ? state.accessories : [];
+  const colorKey = accessoryColorKey(name);
+  const nextAccessories = new Set(accessories);
+  if (nextAccessories.has(name)) {
+    nextAccessories.delete(name);
+    delete state.pieceColors[colorKey];
+    if (state.activeColorPiece === colorKey) state.activeColorPiece = null;
+  } else {
+    nextAccessories.add(name);
+  }
+  state.accessories = [...nextAccessories];
+  render();
+}
+
 function clearChoice(key) {
-  state[key] = null;
-  delete state.pieceColors[key];
-  if (state.activeColorPiece === key) state.activeColorPiece = null;
+  if (key === 'accessories') {
+    for (const name of state.accessories || []) delete state.pieceColors[accessoryColorKey(name)];
+    if (state.activeColorPiece?.startsWith('accessory-')) state.activeColorPiece = null;
+    state.accessories = [];
+  } else {
+    state[key] = null;
+    delete state.pieceColors[key];
+    if (state.activeColorPiece === key) state.activeColorPiece = null;
+  }
   if (key === 'top' && state.bottom === 'No separate bottom (dress)') state.bottom = null;
   render();
 }
@@ -755,6 +847,18 @@ function render() {
   const screens = [intro, styleScreen, categoryScreen, build, personal, review, results, masteredScreen];
   screen.classList.toggle('wide-personal', state.step === 4);
   screen.innerHTML = screens[state.step]();
+  screen.querySelectorAll('[data-rail-action]').forEach(button => {
+    button.addEventListener('click', () => {
+      const { railAction, railKey, railValue, railDirection } = button.dataset;
+      if (railAction === 'scroll') {
+        scrollPersonalChoices(railKey, Number(railDirection));
+      } else if (railKey === 'accessories') {
+        toggleAccessory(railValue);
+      } else {
+        pick(railKey, railValue);
+      }
+    });
+  });
 }
 
 progress();
