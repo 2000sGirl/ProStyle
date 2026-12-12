@@ -47,11 +47,10 @@ body {
 .topbar-inner {
   max-width: 1120px;
   margin: 0 auto;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 420px) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 20px;
-  flex-wrap: wrap;
 }
 
 .brand {
@@ -65,14 +64,14 @@ body {
 }
 
 .progress-wrap {
-  flex: 1;
-  max-width: 420px;
-  min-width: 220px;
+  grid-column: 2;
+  width: 100%;
+  justify-self: center;
 }
 
 .progress-meta {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -103,6 +102,18 @@ body {
   background: var(--accent-soft);
   padding: 6px 12px;
   border-radius: 999px;
+}
+
+@media (max-width: 600px) {
+  .topbar-inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .progress-wrap {
+    grid-column: 1;
+    max-width: none;
+  }
 }
 
 /* Horizontal Step Navigation inside Topbar */
@@ -254,16 +265,6 @@ body {
   flex-wrap: wrap;
 }
 
-.scenario-tag {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
 /* Intro Screen */
 .intro {
   background: var(--surface);
@@ -341,16 +342,55 @@ body {
 }
 
 .mastered-style {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.mastered-style-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 54px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.mastered-outfit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 8px;
+}
+
+.mastered-outfit-piece {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 8px;
+  background: var(--surface-soft);
+  text-align: center;
+}
+
+.mastered-outfit-piece img {
+  display: block;
+  width: 100%;
+  height: 92px;
+  object-fit: contain;
+}
+
+.mastered-outfit-piece span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.25;
+}
+
+.mastered-no-outfit {
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .mastered-status {
@@ -390,6 +430,14 @@ body {
 .btn-primary:hover {
   background: #8f4d39;
   transform: translateY(-1px);
+}
+
+.btn:disabled,
+.btn:disabled:hover {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
 .btn-quiet {
@@ -525,6 +573,31 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.dress-code-card,
+.style-direction-card {
+  padding-right: 54px;
+}
+
+.dress-code-card::before,
+.style-direction-card::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  border-radius: 50% !important;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.dress-code-card.selected::before,
+.style-direction-card.selected::before {
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .category-card:hover {
@@ -1127,13 +1200,14 @@ body {
   object-position: center top;
 }
 .outfit-piece.outfit-photo-denim-jacket {
-  place-items: start center;
+  place-items: center;
   height: 290px;
-  overflow: hidden;
 }
 .outfit-piece img.outfit-photo-denim-jacket {
-  height: 490px;
-  object-position: center top;
+  width: 100%;
+  height: 290px;
+  object-fit: contain;
+  object-position: center;
 }
 .piece-dress { grid-column: 1 / -1; }
 
