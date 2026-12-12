@@ -290,6 +290,25 @@ body {
   }
 }
 
+/* Square corners across the app; keep purposefully circular indicators and swatches. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+.brand-dot,
+.nav-num,
+.mastered-check,
+.card-check,
+.inline-color-picker input[type="color"],
+.inline-color-picker input::-webkit-color-swatch,
+.score-ring,
+.score-ring > div,
+.feedback-mark {
+  border-radius: 50% !important;
+}
+
 .mastered-section {
   margin-top: 22px;
   padding: 24px;
