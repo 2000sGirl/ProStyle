@@ -470,22 +470,22 @@ body {
 .intro-art {
   background: var(--surface-soft);
   border-radius: 20px;
-  padding: 28px 20px;
+  padding: 40px 28px;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  min-height: 290px;
+  min-height: 430px;
 }
 
 .intro-product-collage {
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  width: min(100%, 340px);
+  gap: 2px 0;
+  width: min(100%, 620px);
   margin-top: 0;
 }
 
@@ -682,6 +682,15 @@ body {
   text-align: center;
 }
 
+.personal-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.personal-rail-head h2 { text-align: left; }
+
 .rail-arrow {
   align-self: center;
   width: 36px;
@@ -779,7 +788,7 @@ body {
 .personal-piece img {
   display: block;
   width: 100%;
-  height: 260px;
+  height: 290px;
   object-fit: contain;
 }
 
@@ -800,14 +809,9 @@ body {
 
 .personal-piece-placeholder[hidden] { display: none; }
 
-.personal-outfit .piece-top img,
-.personal-outfit .piece-top .personal-piece-placeholder { height: 380px; }
-.personal-outfit .piece-bottom img,
-.personal-outfit .piece-bottom .personal-piece-placeholder { height: 400px; }
-.personal-outfit .piece-dress img,
-.personal-outfit .piece-dress .personal-piece-placeholder { height: 460px; }
-.personal-outfit .piece-layer img,
-.personal-outfit .piece-layer .personal-piece-placeholder { height: 260px; }
+.personal-outfit .personal-piece-placeholder { height: 290px; }
+.personal-piece img.outfit-photo-cardigan,
+.personal-piece img.outfit-photo-fine-knit-cardigan { height: 420px; }
 
 .inline-color-picker {
   display: grid;
@@ -870,11 +874,12 @@ body {
 
 .group-label {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 10px;
   margin-bottom: 12px;
   font-size: 0.78rem;
   letter-spacing: 0.06em;
+  flex-wrap: wrap;
 }
 
 .group-label b {
@@ -882,7 +887,32 @@ body {
 }
 
 .group-label span {
+  margin-left: auto;
   color: var(--muted);
+}
+
+.clear-choice {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.clear-choice:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.clear-choice:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .choice-row {
@@ -923,6 +953,9 @@ body {
   height: 132px;
   object-fit: contain;
 }
+
+.choice-image.outfit-photo-cardigan,
+.choice-image.outfit-photo-fine-knit-cardigan { height: 190px; }
 
 .choice-image-placeholder {
   display: none;
@@ -1004,7 +1037,7 @@ body {
 .outfit-collage {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 10px;
+  gap: 16px 10px;
   min-height: 360px;
   padding: 16px;
   border-radius: 18px;
@@ -1014,6 +1047,7 @@ body {
 .outfit-piece {
   display: grid;
   place-items: center;
+  grid-column: 1 / -1;
   min-width: 0;
   margin: 0;
   background: transparent;
@@ -1022,15 +1056,37 @@ body {
 .outfit-piece img {
   display: block;
   width: 100%;
-  height: 180px;
+  height: 290px;
   object-fit: contain;
+}
+
+/* Wide cutout canvases have large transparent side margins; fill the row height. */
+.outfit-piece img.outfit-photo-hoodie,
+.outfit-piece img.outfit-photo-matching-suit-jacket,
+.outfit-piece img.outfit-photo-oxfords,
+.outfit-piece img.outfit-photo-formal-heels,
+.outfit-piece img.outfit-photo-leather-loafers,
+.outfit-piece img.outfit-photo-dress-boots,
+.outfit-piece img.outfit-photo-clean-sneakers,
+.outfit-piece img.outfit-photo-casual-sneakers {
+  width: 180%;
+  max-width: none;
+}
+
+/* Keep the home-page collage compact: one item above two side-by-side. */
+.intro-product-collage .hero-item:not(:first-child) { grid-column: auto; }
+.intro-product-collage .hero-item img,
+.intro-product-collage .hero-item .photo-placeholder {
+  width: 100%;
+  height: 165px;
+  transform: none;
 }
 
 .photo-placeholder {
   display: none;
   place-items: center;
   width: 100%;
-  height: 180px;
+  height: 290px;
   color: var(--ink);
   font-size: 0.8rem;
   opacity: 0.68;
@@ -1040,18 +1096,37 @@ body {
   display: grid;
 }
 
-.piece-top,
-.piece-bottom,
-.piece-dress { grid-column: 1 / -1; }
 .piece-top img,
-.piece-top .photo-placeholder { height: 270px; }
+.piece-top .photo-placeholder,
 .piece-bottom img,
-.piece-bottom .photo-placeholder { height: 285px; }
-.piece-dress img,
-.piece-dress .photo-placeholder { height: 350px; }
-.piece-dress img { object-fit: contain; }
+.piece-bottom .photo-placeholder,
 .piece-layer img,
-.piece-layer .photo-placeholder { height: 190px; }
+.piece-layer .photo-placeholder,
+.piece-shoes img,
+.piece-shoes .photo-placeholder,
+.piece-dress img,
+.piece-dress .photo-placeholder { height: 290px; }
+.outfit-piece.outfit-photo-cardigan,
+.outfit-piece.outfit-photo-fine-knit-cardigan {
+  place-items: start center;
+  height: 290px;
+  overflow: hidden;
+}
+.outfit-piece img.outfit-photo-cardigan,
+.outfit-piece img.outfit-photo-fine-knit-cardigan {
+  height: 390px;
+  object-position: center top;
+}
+.outfit-piece.outfit-photo-denim-jacket {
+  place-items: start center;
+  height: 290px;
+  overflow: hidden;
+}
+.outfit-piece img.outfit-photo-denim-jacket {
+  height: 490px;
+  object-position: center top;
+}
+.piece-dress { grid-column: 1 / -1; }
 
 .collage-empty {
   grid-column: 1 / -1;

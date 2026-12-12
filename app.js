@@ -54,12 +54,14 @@ const choices = {
     ['Formal shirt', 'Crisp and structured'],
     ['Silk blouse', 'Dressy, fluid fabric'],
     ['Fine-knit top', 'A smooth, refined knit'],
+    ['Formal sweater', 'A polished sweater for a dressier setting'],
     ['Knit top', 'Comfortable and neat'],
     ['Polo shirt', 'Collared and relaxed'],
     ['Plain T-shirt', 'Simple, clean, no graphics'],
     ['Graphic T-shirt', 'A visible print or logo'],
     ['Sheath dress', 'Tailored, usually knee-length'],
     ['Midi dress', 'A polished hem below the knee'],
+    ['Maxi dress', 'A polished ankle-length option'],
     ['Wrap dress', 'A softly draped, defined waist'],
     ['Shirt dress', 'A collared, structured one-piece']
   ],
@@ -75,12 +77,10 @@ const choices = {
   ],
   layer: [
     ['Matching suit jacket', 'Designed to match suit trousers'],
-    ['Structured blazer', 'Adds a polished shape'],
     ['Fine-knit cardigan', 'A refined, lightweight layer'],
     ['Cardigan', 'A relaxed soft layer'],
     ['Denim jacket', 'Casual and structured'],
-    ['Hoodie', 'A very relaxed layer'],
-    ['No layer', 'Keep the outfit simple']
+    ['Hoodie', 'A very relaxed layer']
   ],
   shoes: [
     ['Oxfords', 'Traditional polished dress shoes'],
@@ -126,45 +126,45 @@ const weights = {
   bag: 18
 };
 
-const dressNames = ['Sheath dress', 'Midi dress', 'Wrap dress', 'Shirt dress'];
+const dressNames = ['Sheath dress', 'Midi dress', 'Maxi dress', 'Wrap dress', 'Shirt dress'];
 
 const rubric = {
   'Business formal': {
-    top: [['Formal shirt', 'Silk blouse', 'Sheath dress', 'Midi dress'], ['Wrap dress', 'Shirt dress']],
+    top: [['Formal shirt', 'Silk blouse', 'Sheath dress', 'Midi dress'], ['Wrap dress', 'Shirt dress', 'Maxi dress', 'Formal sweater']],
     bottom: [['Suit trousers', 'No separate bottom (dress)'], []],
-    layer: [['Matching suit jacket'], ['Structured blazer']],
+    layer: [['Matching suit jacket'], []],
     shoes: [['Oxfords', 'Formal heels'], ['Leather loafers']],
     accessories: [['Subtle jewelry', 'Classic watch', 'Simple tie'], ['No accessories']],
     bag: [['Structured briefcase', 'Structured tote'], ['Compact satchel', 'No bag']]
   },
   'Business professional': {
-    top: [['Formal shirt', 'Silk blouse', 'Sheath dress', 'Midi dress'], ['Wrap dress', 'Shirt dress', 'Fine-knit top', 'Knit top']],
+    top: [['Formal shirt', 'Silk blouse', 'Sheath dress', 'Midi dress'], ['Wrap dress', 'Shirt dress', 'Maxi dress', 'Fine-knit top', 'Knit top', 'Formal sweater']],
     bottom: [['Suit trousers', 'Pencil skirt', 'No separate bottom (dress)'], ['Midi skirt']],
-    layer: [['Matching suit jacket', 'Structured blazer'], ['Fine-knit cardigan', 'Cardigan']],
+    layer: [['Matching suit jacket'], ['Fine-knit cardigan', 'Cardigan']],
     shoes: [['Oxfords', 'Formal heels', 'Leather loafers'], ['Ballet flats', 'Dress boots']],
     accessories: [['Subtle jewelry', 'Classic watch', 'Simple tie'], ['Statement jewelry', 'No accessories']],
     bag: [['Structured briefcase', 'Structured tote', 'Compact satchel'], ['Canvas backpack', 'No bag']]
   },
   'Business casual': {
-    top: [['Fine-knit top', 'Knit top', 'Polo shirt', 'Midi dress', 'Wrap dress', 'Shirt dress'], ['Formal shirt', 'Silk blouse', 'Plain T-shirt', 'Sheath dress']],
-    bottom: [['Midi skirt', 'Chinos', 'No separate bottom (dress)'], ['Suit trousers', 'Pencil skirt', 'Skinny jeans']],
-    layer: [['Structured blazer', 'Fine-knit cardigan', 'Cardigan', 'No layer'], ['Matching suit jacket', 'Denim jacket']],
+    top: [['Fine-knit top', 'Knit top', 'Formal sweater', 'Polo shirt', 'Midi dress', 'Wrap dress', 'Shirt dress'], ['Formal shirt', 'Silk blouse', 'Plain T-shirt', 'Sheath dress', 'Maxi dress']],
+    bottom: [['Midi skirt', 'Chinos', 'No separate bottom (dress)'], ['Suit trousers', 'Pencil skirt', 'Skinny jeans', 'Straight-leg jeans']],
+    layer: [['Fine-knit cardigan', 'Cardigan', 'No layer'], ['Matching suit jacket', 'Denim jacket']],
     shoes: [['Leather loafers', 'Ballet flats', 'Clean sneakers'], ['Oxfords', 'Formal heels', 'Dress boots']],
     accessories: [['Subtle jewelry', 'Classic watch', 'Statement jewelry', 'No accessories'], ['Simple tie']],
     bag: [['Structured tote', 'Compact satchel', 'Canvas backpack', 'No bag'], ['Structured briefcase']]
   },
   'Smart casual': {
-    top: [['Fine-knit top', 'Knit top', 'Polo shirt', 'Midi dress', 'Wrap dress', 'Shirt dress'], ['Silk blouse', 'Plain T-shirt', 'Sheath dress']],
-    bottom: [['Chinos', 'Skinny jeans', 'Midi skirt', 'No separate bottom (dress)'], ['Suit trousers', 'Pencil skirt', 'Wide-leg jeans']],
-    layer: [['Structured blazer', 'Fine-knit cardigan', 'Cardigan', 'Denim jacket', 'No layer'], ['Matching suit jacket']],
+    top: [['Fine-knit top', 'Knit top', 'Formal sweater', 'Polo shirt', 'Midi dress', 'Wrap dress', 'Shirt dress', 'Maxi dress'], ['Silk blouse', 'Plain T-shirt', 'Sheath dress']],
+    bottom: [['Chinos', 'Skinny jeans', 'Midi skirt', 'No separate bottom (dress)'], ['Suit trousers', 'Pencil skirt', 'Wide-leg jeans', 'Straight-leg jeans']],
+    layer: [['Fine-knit cardigan', 'Cardigan', 'Denim jacket', 'No layer'], ['Matching suit jacket']],
     shoes: [['Leather loafers', 'Ballet flats', 'Dress boots', 'Clean sneakers'], ['Oxfords', 'Formal heels', 'Casual sneakers']],
     accessories: [['Subtle jewelry', 'Classic watch', 'Statement jewelry', 'No accessories'], ['Simple tie']],
     bag: [['Compact satchel', 'Structured tote', 'Canvas backpack', 'No bag'], ['Structured briefcase']]
   },
   'Workplace casual': {
-    top: [['Knit top', 'Polo shirt', 'Plain T-shirt', 'Shirt dress', 'Midi dress'], ['Formal shirt', 'Silk blouse', 'Fine-knit top', 'Graphic T-shirt', 'Sheath dress', 'Wrap dress']],
-    bottom: [['Chinos', 'Skinny jeans', 'Wide-leg jeans', 'No separate bottom (dress)'], ['Suit trousers', 'Midi skirt', 'Joggers']],
-    layer: [['Fine-knit cardigan', 'Cardigan', 'Denim jacket', 'No layer', 'Hoodie'], ['Structured blazer', 'Matching suit jacket']],
+    top: [['Knit top', 'Formal sweater', 'Polo shirt', 'Plain T-shirt', 'Shirt dress', 'Midi dress'], ['Formal shirt', 'Silk blouse', 'Fine-knit top', 'Graphic T-shirt', 'Sheath dress', 'Wrap dress', 'Maxi dress']],
+    bottom: [['Chinos', 'Skinny jeans', 'Wide-leg jeans', 'Straight-leg jeans', 'No separate bottom (dress)'], ['Suit trousers', 'Midi skirt', 'Joggers']],
+    layer: [['Fine-knit cardigan', 'Cardigan', 'Denim jacket', 'No layer', 'Hoodie'], ['Matching suit jacket']],
     shoes: [['Leather loafers', 'Ballet flats', 'Clean sneakers', 'Casual sneakers'], ['Oxfords', 'Formal heels', 'Dress boots']],
     accessories: [['Subtle jewelry', 'Classic watch', 'Statement jewelry', 'No accessories'], ['Simple tie']],
     bag: [['Canvas backpack', 'Compact satchel', 'Structured tote', 'No bag'], ['Structured briefcase']]
@@ -185,11 +185,18 @@ function availableChoices(key) {
   }
   if (state.style === 'Masculine styling') {
     const excluded = {
-      top: ['Silk blouse', ...dressNames],
+      top: ['Silk blouse', 'Knit top', ...dressNames],
       bottom: ['Pencil skirt', 'Midi skirt', 'No separate bottom (dress)'],
       shoes: ['Formal heels', 'Ballet flats']
     };
     options = options.filter(([name]) => !(excluded[key] || []).includes(name));
+    if (key === 'bottom') {
+      options = options.map(([name, description]) => name === 'Wide-leg jeans'
+        ? ['Straight-leg jeans', 'Classic straight fit in black denim']
+        : [name, description]);
+    }
+  } else if (key === 'top') {
+    options = options.filter(([name]) => name !== 'Formal sweater');
   }
   return options;
 }
@@ -283,13 +290,15 @@ function categoryScreen() {
 function group(label, key, options, hint) {
   const iconList = icons[key] || ['◦'];
   const showItemImages = ['top', 'bottom', 'layer', 'shoes', 'accessories', 'bag'].includes(key);
+  const hasSelection = Boolean(state[key]);
   return `<div class="choice-group">
-    <div class="group-label"><b>${label}</b><span>${hint || 'Choose one'}</span></div>
+    <div class="group-label"><b>${label}</b><span>${hint || 'Choose one'}</span><button class="clear-choice" type="button" onclick="clearChoice('${key}')" ${hasSelection ? '' : 'disabled'}>Clear</button></div>
     <div class="choice-row">${options.map(([name, description], index) => {
       const photo = showItemImages ? imagePath(name) : '';
+      const photoClass = `outfit-photo-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
       const imageClass = showItemImages ? `choice-with-image ${photo ? '' : 'choice-image-missing'}` : '';
       const visual = showItemImages
-        ? `${photo ? `<img class="choice-image" src="${photo}" alt="" onerror="this.hidden=true; this.closest('.choice').classList.add('choice-image-missing')">` : ''}<span class="choice-image-placeholder" aria-hidden="true">${iconList[index % iconList.length]}</span>`
+        ? `${photo ? `<img class="choice-image ${photoClass}" src="${photo}" alt="" onerror="this.hidden=true; this.closest('.choice').classList.add('choice-image-missing')">` : ''}<span class="choice-image-placeholder" aria-hidden="true">${iconList[index % iconList.length]}</span>`
         : `<span class="choice-emoji">${iconList[index % iconList.length]}</span>`;
       return `<button class="choice ${imageClass} ${state[key] === name ? 'selected' : ''}" aria-pressed="${state[key] === name}" onclick="pick('${key}','${name}')">
         ${visual}
@@ -318,15 +327,106 @@ function imagePath(name) {
     Joggers: 'Joggers Background Removed.png',
     'Sheath dress': 'Sheath Dress Background Removed.png',
     'Midi dress': 'Midi Dress Background Removed.png',
+    'Maxi dress': 'Women\'s Maxi Dress Background Removed.png',
     'Wrap dress': 'Wrap Dress Background Removed.png',
-    'Shirt dress': 'Shirt Dress Background Removed.png'
+    'Shirt dress': 'Shirt Dress Background Removed.png',
+    Hoodie: 'Hoodie Background Removed.png',
+    'Oxfords': 'Oxfords Background Removed.png',
+    'Formal heels': 'Formal Heels Background Removed.png',
+    'Leather loafers': 'Leather Loafers Background Removed.png',
+    'Ballet flats': 'Ballet Flats Background Removed.png',
+    'Dress boots': 'Dress Boots Background Removed.png',
+    'Clean sneakers': 'Clean Sneakers Background Removed.png'
   };
 
-  if (name === 'Suit trousers') {
+  if (name === 'Matching suit jacket') {
+    const file = state.style === 'Feminine styling'
+      ? "Women's Blazer Background Removed.png"
+      : "Men's Suit Jacket Background Removed.png";
+    return encodeURI(`Clothing Images/${file}`);
+  }
+
+  if (name === 'Casual sneakers') {
+    const file = state.style === 'Feminine styling'
+      ? "Women's Sporty Sneakers Background Removed.png"
+      : "Men's Sporty Sneakers Background Removed.png";
+    return encodeURI(`Clothing Images/${file}`);
+  }
+
+  if (name === 'Oxfords' && state.style === 'Feminine styling') {
+    return encodeURI("Clothing Images/Women's Oxfords Background Removed.png");
+  }
+
+  if (name === 'Formal sweater' && state.style === 'Masculine styling') {
+    return encodeURI("Clothing Images/Men's Sweater Background Removed.png");
+  }
+
+  if (name === 'Fine-knit top') {
     if (state.style === 'Feminine styling') {
-      return encodeURI("Clothing Images/Women's Suit Trousers Background Removed.png");
+      return encodeURI("Clothing Images/Women's Fine-Knit Sweater Background Removed.png");
     }
-    return '';
+  }
+
+  if (name === 'Knit top') {
+    if (state.style === 'Feminine styling') {
+      return encodeURI("Clothing Images/Women's Knit-Top Background Removed.png");
+    }
+    return encodeURI('Clothing Images/Fine-Knit Top Background Removed.png');
+  }
+
+  if (name === 'Leather loafers' && state.style === 'Feminine styling') {
+    return encodeURI("Clothing Images/Women's Leather Loafers Background Removed.png");
+  }
+
+  if (name === 'Sandals') {
+    const file = state.style === 'Feminine styling'
+      ? "Women's Sandals Background Removed.png"
+      : "Men's Sandals Background Removed.png";
+    return encodeURI(`Clothing Images/${file}`);
+  }
+
+  if (name === 'Suit trousers') {
+    const file = state.style === 'Feminine styling'
+      ? "Women's Suit Trousers Generated Background Removed.png"
+      : "Men's Suit Trousers Background Removed.png";
+    return encodeURI(`Clothing Images/${file}`);
+  }
+
+  if (name === 'Chinos' && state.style === 'Feminine styling') {
+    return encodeURI("Clothing Images/Women's Chinos Background Removed.png");
+  }
+
+  if (name === 'Fine-knit cardigan') {
+    const file = state.style === 'Feminine styling'
+      ? "Women's Cardigan Background Removed.png"
+      : "Men's Fine-Knit Cardigan Background Removed.png";
+    return encodeURI(`Clothing Images/${file}`);
+  }
+
+  if (name === 'Cardigan') {
+    const file = state.style !== 'Masculine styling'
+      ? "Women's Cardigan Background Removed 2.png"
+      : "Men's Cardigan Background Removed.png";
+    return encodeURI(`Clothing Images/${file}`);
+  }
+
+  if (name === 'Knit top' && state.style === 'Feminine styling') {
+    return encodeURI("Clothing Images/Women's Knit-Top Background Removed.png");
+  }
+
+  if (name === 'Denim jacket') {
+    const file = state.style === 'Feminine styling'
+      ? "Women's Denim Jacket Background Removed.png"
+      : "Men's Denim Jacket Background Removed.png";
+    return encodeURI(`Clothing Images/${file}`);
+  }
+
+  if (name === 'Straight-leg jeans' && state.style === 'Masculine styling') {
+    return encodeURI("Clothing Images/Men's Straight Leg Jeans Background Removed.png");
+  }
+
+  if (name === 'Skinny jeans' && state.style === 'Masculine styling') {
+    return encodeURI("Clothing Images/Men's Skinny Jeans Background Removed.png");
   }
 
   if (uploadedPhotos[name]) return encodeURI(`Clothing Images/${uploadedPhotos[name]}`);
@@ -337,20 +437,21 @@ function imagePath(name) {
 function collagePiece(name, className = '', colorKey = '') {
   if (!name) return '';
   const photo = imagePath(name);
+  const photoClass = `outfit-photo-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
   const color = state.pieceColors[colorKey];
   const imageStyle = color ? `style="filter:url(#tint-${colorKey})"` : '';
   const filter = color ? `<svg class="tint-filter-defs" aria-hidden="true"><defs><filter id="tint-${colorKey}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${tintMatrix(color)}" /></filter></defs></svg>` : '';
-  return `<div class="outfit-piece ${className} ${photo ? '' : 'photo-missing'}">${photo
-    ? `<img src="${photo}" alt="${name}" ${imageStyle} onerror="this.style.display='none'; this.parentElement.classList.add('photo-missing')">`
+  return `<div class="outfit-piece ${className} ${photoClass} ${photo ? '' : 'photo-missing'}">${photo
+    ? `<img class="${photoClass}" src="${photo}" alt="${name}" ${imageStyle} onerror="this.style.display='none'; this.parentElement.classList.add('photo-missing')">`
     : ''}<span class="photo-placeholder" ${color ? `style="color:${color}"` : ''} aria-hidden="true">Photo coming soon</span>${filter}</div>`;
 }
 
 function preview() {
   const isDress = dressNames.includes(state.top);
   const pieces = [
+    state.layer !== 'No layer' ? collagePiece(state.layer, 'piece-layer', 'layer') : '',
     collagePiece(state.top, isDress ? 'piece-dress' : 'piece-top', 'top'),
     !isDress && state.bottom !== 'No separate bottom (dress)' ? collagePiece(state.bottom, 'piece-bottom', 'bottom') : '',
-    state.layer !== 'No layer' ? collagePiece(state.layer, 'piece-layer', 'layer') : '',
     collagePiece(state.shoes, 'piece-shoes', 'shoes'),
     state.accessories !== 'No accessories' ? collagePiece(state.accessories, 'piece-accessory', 'accessories') : '',
     state.bag !== 'No bag' ? collagePiece(state.bag, 'piece-bag', 'bag') : ''
@@ -375,10 +476,11 @@ function tintMatrix(hex) {
 function personalPiece(key, name, className = '') {
   if (!name) return '';
   const photo = imagePath(name);
+  const photoClass = `outfit-photo-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
   const color = state.pieceColors[key];
   const selected = state.activeColorPiece === key ? ' is-active' : '';
   const image = photo
-    ? `<img id="piece-image-${key}" src="${photo}" alt="" ${color ? `style="filter:url(#tint-${key})"` : ''} onerror="this.hidden=true; this.nextElementSibling.hidden=false">`
+    ? `<img id="piece-image-${key}" class="${photoClass}" src="${photo}" alt="" ${color ? `style="filter:url(#tint-${key})"` : ''} onerror="this.hidden=true; this.nextElementSibling.hidden=false">`
     : '';
   const placeholder = `<span id="piece-placeholder-${key}" class="personal-piece-placeholder" ${photo ? 'hidden' : ''} ${color ? `style="color:${color}"` : ''}>${choiceIcon(key, name)}</span>`;
   const filter = `<filter id="tint-${key}" color-interpolation-filters="sRGB"><feColorMatrix id="tint-matrix-${key}" type="matrix" values="${tintMatrix(color || '#ffffff')}" /></filter>`;
@@ -419,7 +521,7 @@ function personalRail(key, title) {
   const [name] = options[index];
   const selected = state[key] === name;
   return `<aside class="personal-rail">
-    <h2>${title}</h2>
+    <div class="personal-rail-head"><h2>${title}</h2><button class="clear-choice" type="button" onclick="clearChoice('${key}')" ${state[key] ? '' : 'disabled'}>Clear</button></div>
     <button class="rail-arrow" type="button" aria-label="Previous ${title.toLowerCase()} choice" onclick="scrollPersonalChoices('${key}',-1)">⌃</button>
     <button class="rail-option ${selected ? 'selected' : ''}" type="button" aria-pressed="${selected}" onclick="pick('${key}','${name}')">
       <span class="rail-option-image">${choiceIcon(key, name)}</span>
@@ -518,7 +620,7 @@ function review() {
     ['◆', 'Dress code', state.category, 2],
     ['▤', 'Top', state.top, 3],
     ['▥', 'Bottom', state.bottom, 3],
-    ['▧', 'Layer', state.layer, 3],
+    ['▧', 'Layer', state.layer || 'None selected', 3],
     ['⌁', 'Shoes', state.shoes, 3],
     ['✧', 'Accessories', state.accessories, 4],
     ['▰', 'Bag', state.bag, 4]
@@ -539,18 +641,19 @@ function evaluate() {
   const profile = rubric[state.category];
   return Object.keys(weights).map(key => {
     const [ideal, acceptable] = profile[key];
-    const choice = state[key];
+    const scoringChoice = key === 'layer' && !state.layer ? 'No layer' : state[key];
+    const choice = key === 'layer' && !state.layer ? 'No layer' : state[key] || 'Nothing selected';
     let level = 'wrong';
     let points = 0;
     let status = 'Not a fit';
     let mark = '×';
 
-    if (ideal.includes(choice)) {
+    if (ideal.includes(scoringChoice)) {
       level = 'correct';
       points = weights[key];
       status = 'Right for this dress code';
       mark = '✓';
-    } else if (acceptable.includes(choice)) {
+    } else if (acceptable.includes(scoringChoice)) {
       level = 'partial';
       points = Math.round(weights[key] * 0.55);
       status = 'Could work';
@@ -637,6 +740,14 @@ function pick(key, value) {
   if (key === 'top' && value !== previousTop && (dressNames.includes(value) || state.bottom === 'No separate bottom (dress)')) {
     state.bottom = null;
   }
+  render();
+}
+
+function clearChoice(key) {
+  state[key] = null;
+  delete state.pieceColors[key];
+  if (state.activeColorPiece === key) state.activeColorPiece = null;
+  if (key === 'top' && state.bottom === 'No separate bottom (dress)') state.bottom = null;
   render();
 }
 
