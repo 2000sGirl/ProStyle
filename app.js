@@ -166,6 +166,7 @@ const weights = {
   accessories: 14,
   bag: 14,
   colorHarmony: 14
+<<<<<<< HEAD
 };
 
 const bagAudience = {
@@ -185,6 +186,8 @@ const bagAudience = {
   'Structured Laptop Bag': 'neutral',
   'Crossbody Bag': 'feminine',
   'Crossbody Sling Bag': 'neutral'
+=======
+>>>>>>> 336d3dc0315012455952219662d6886f0a222598
 };
 
 const dressNames = ['Sheath dress', 'Midi dress', 'Maxi dress', 'Wrap dress', 'Shirt dress'];
@@ -217,9 +220,15 @@ const rubric = {
       ['Sports Watch', 'Pink Lightning Earrings', 'Smiley Bracelet', 'Pizza and Taco Tie']
     ],
     bag: [
+<<<<<<< HEAD
       ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag', 'Structured Leather Tote'],
       ['Minimalist Leather Tote', 'Top-Handle Bag', 'Slim Messenger Bag', 'Portfolio Bag', 'No bag'],
       ['Everyday Canvas Tote', 'Canvas Tote', 'Canvas Messenger Bag', 'Professional Laptop Backpack', 'Minimalist Backpack', 'Casual Backpack', 'Crossbody Bag', 'Crossbody Sling Bag']
+=======
+      ['Structured briefcase', 'Structured tote'],
+      ['Compact satchel', 'No bag'],
+      ['Canvas backpack']
+>>>>>>> 336d3dc0315012455952219662d6886f0a222598
     ]
   },
   'Business professional': {
@@ -249,9 +258,15 @@ const rubric = {
       ['Pink Lightning Earrings', 'Smiley Bracelet', 'Pizza and Taco Tie']
     ],
     bag: [
+<<<<<<< HEAD
       ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag', 'Structured Leather Tote', 'Minimalist Leather Tote'],
       ['Top-Handle Bag', 'Slim Messenger Bag', 'Portfolio Bag', 'No bag'],
       ['Everyday Canvas Tote', 'Canvas Tote', 'Canvas Messenger Bag', 'Professional Laptop Backpack', 'Minimalist Backpack', 'Casual Backpack', 'Crossbody Bag', 'Crossbody Sling Bag']
+=======
+      ['Structured briefcase', 'Structured tote', 'Compact satchel'],
+      ['No bag'],
+      ['Canvas backpack']
+>>>>>>> 336d3dc0315012455952219662d6886f0a222598
     ]
   },
   'Business casual': {
@@ -281,9 +296,15 @@ const rubric = {
       ['Pizza and Taco Tie']
     ],
     bag: [
+<<<<<<< HEAD
       ['Structured Leather Tote', 'Minimalist Leather Tote', 'Everyday Canvas Tote', 'Canvas Tote', 'Top-Handle Bag', 'Crossbody Bag', 'Crossbody Sling Bag', 'Minimalist Backpack', 'No bag'],
       ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag', 'Slim Messenger Bag', 'Canvas Messenger Bag'],
       ['Professional Laptop Backpack', 'Casual Backpack', 'Portfolio Bag']
+=======
+      ['Structured tote', 'Compact satchel', 'Canvas backpack', 'No bag'],
+      ['Structured briefcase'],
+      []
+>>>>>>> 336d3dc0315012455952219662d6886f0a222598
     ]
   },
   'Smart casual': {
@@ -313,9 +334,15 @@ const rubric = {
       ['Sterling Silver Cuff Links and Tie Bar']
     ],
     bag: [
+<<<<<<< HEAD
       ['Structured Leather Tote', 'Minimalist Leather Tote', 'Everyday Canvas Tote', 'Canvas Tote', 'Top-Handle Bag', 'Crossbody Bag', 'Crossbody Sling Bag', 'Minimalist Backpack', 'No bag'],
       ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag', 'Slim Messenger Bag', 'Canvas Messenger Bag'],
       ['Professional Laptop Backpack', 'Casual Backpack', 'Portfolio Bag']
+=======
+      ['Compact satchel', 'Structured tote', 'Canvas backpack', 'No bag'],
+      ['Structured briefcase'],
+      []
+>>>>>>> 336d3dc0315012455952219662d6886f0a222598
     ]
   },
   'Workplace casual': {
@@ -345,9 +372,15 @@ const rubric = {
       ['Sterling Silver Cuff Links and Tie Bar']
     ],
     bag: [
+<<<<<<< HEAD
       ['Everyday Canvas Tote', 'Canvas Tote', 'Canvas Messenger Bag', 'Professional Laptop Backpack', 'Minimalist Backpack', 'Casual Backpack', 'Crossbody Bag', 'Crossbody Sling Bag', 'No bag'],
       ['Structured Leather Tote', 'Minimalist Leather Tote', 'Top-Handle Bag', 'Slim Messenger Bag', 'Portfolio Bag'],
       ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag']
+=======
+      ['Canvas backpack', 'Compact satchel', 'Structured tote', 'No bag'],
+      ['Structured briefcase'],
+      []
+>>>>>>> 336d3dc0315012455952219662d6886f0a222598
     ]
   }
 };
@@ -500,8 +533,12 @@ function group(label, key, options, hint) {
   return `<div class="choice-group">
     <div class="group-label"><b>${label}</b><button class="clear-choice" type="button" onclick="clearChoice('${key}')" ${hasSelection ? '' : 'disabled'}>Clear</button></div>
     <div class="choice-row">${options.map(([name, description]) => {
+<<<<<<< HEAD
       const hasPhotoChoice = showItemImages && !(key === 'bag' && name === 'No bag');
       const photo = hasPhotoChoice ? imagePath(name) : '';
+=======
+      const photo = showItemImages ? imagePath(name) : '';
+>>>>>>> 336d3dc0315012455952219662d6886f0a222598
       const displayName = choiceDisplayName(name);
       const photoClass = `outfit-photo-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
       const imageClass = hasPhotoChoice ? `choice-with-image ${photo ? '' : 'choice-image-missing'}` : '';
