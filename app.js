@@ -153,8 +153,7 @@ const choices = {
     ['Casual Backpack', 'A relaxed backpack for daily use'],
     ['Structured Laptop Bag', 'A structured bag designed for work essentials'],
     ['Crossbody Bag', 'A compact shoulder-to-hip bag'],
-    ['Crossbody Sling Bag', 'A casual hands-free sling bag'],
-    ['No bag', 'Travel light']
+    ['Crossbody Sling Bag', 'A casual hands-free sling bag']
   ]
 };
 
@@ -166,7 +165,6 @@ const weights = {
   accessories: 14,
   bag: 14,
   colorHarmony: 14
-<<<<<<< HEAD
 };
 
 const bagAudience = {
@@ -186,8 +184,6 @@ const bagAudience = {
   'Structured Laptop Bag': 'neutral',
   'Crossbody Bag': 'feminine',
   'Crossbody Sling Bag': 'neutral'
-=======
->>>>>>> 336d3dc0315012455952219662d6886f0a222598
 };
 
 const dressNames = ['Sheath dress', 'Midi dress', 'Maxi dress', 'Wrap dress', 'Shirt dress'];
@@ -220,15 +216,9 @@ const rubric = {
       ['Sports Watch', 'Pink Lightning Earrings', 'Smiley Bracelet', 'Pizza and Taco Tie']
     ],
     bag: [
-<<<<<<< HEAD
       ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag', 'Structured Leather Tote'],
       ['Minimalist Leather Tote', 'Top-Handle Bag', 'Slim Messenger Bag', 'Portfolio Bag', 'No bag'],
       ['Everyday Canvas Tote', 'Canvas Tote', 'Canvas Messenger Bag', 'Professional Laptop Backpack', 'Minimalist Backpack', 'Casual Backpack', 'Crossbody Bag', 'Crossbody Sling Bag']
-=======
-      ['Structured briefcase', 'Structured tote'],
-      ['Compact satchel', 'No bag'],
-      ['Canvas backpack']
->>>>>>> 336d3dc0315012455952219662d6886f0a222598
     ]
   },
   'Business professional': {
@@ -258,15 +248,9 @@ const rubric = {
       ['Pink Lightning Earrings', 'Smiley Bracelet', 'Pizza and Taco Tie']
     ],
     bag: [
-<<<<<<< HEAD
       ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag', 'Structured Leather Tote', 'Minimalist Leather Tote'],
       ['Top-Handle Bag', 'Slim Messenger Bag', 'Portfolio Bag', 'No bag'],
       ['Everyday Canvas Tote', 'Canvas Tote', 'Canvas Messenger Bag', 'Professional Laptop Backpack', 'Minimalist Backpack', 'Casual Backpack', 'Crossbody Bag', 'Crossbody Sling Bag']
-=======
-      ['Structured briefcase', 'Structured tote', 'Compact satchel'],
-      ['No bag'],
-      ['Canvas backpack']
->>>>>>> 336d3dc0315012455952219662d6886f0a222598
     ]
   },
   'Business casual': {
@@ -296,15 +280,9 @@ const rubric = {
       ['Pizza and Taco Tie']
     ],
     bag: [
-<<<<<<< HEAD
       ['Structured Leather Tote', 'Minimalist Leather Tote', 'Everyday Canvas Tote', 'Canvas Tote', 'Top-Handle Bag', 'Crossbody Bag', 'Crossbody Sling Bag', 'Minimalist Backpack', 'No bag'],
       ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag', 'Slim Messenger Bag', 'Canvas Messenger Bag'],
       ['Professional Laptop Backpack', 'Casual Backpack', 'Portfolio Bag']
-=======
-      ['Structured tote', 'Compact satchel', 'Canvas backpack', 'No bag'],
-      ['Structured briefcase'],
-      []
->>>>>>> 336d3dc0315012455952219662d6886f0a222598
     ]
   },
   'Smart casual': {
@@ -334,15 +312,9 @@ const rubric = {
       ['Sterling Silver Cuff Links and Tie Bar']
     ],
     bag: [
-<<<<<<< HEAD
       ['Structured Leather Tote', 'Minimalist Leather Tote', 'Everyday Canvas Tote', 'Canvas Tote', 'Top-Handle Bag', 'Crossbody Bag', 'Crossbody Sling Bag', 'Minimalist Backpack', 'No bag'],
       ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag', 'Slim Messenger Bag', 'Canvas Messenger Bag'],
       ['Professional Laptop Backpack', 'Casual Backpack', 'Portfolio Bag']
-=======
-      ['Compact satchel', 'Structured tote', 'Canvas backpack', 'No bag'],
-      ['Structured briefcase'],
-      []
->>>>>>> 336d3dc0315012455952219662d6886f0a222598
     ]
   },
   'Workplace casual': {
@@ -372,15 +344,9 @@ const rubric = {
       ['Sterling Silver Cuff Links and Tie Bar']
     ],
     bag: [
-<<<<<<< HEAD
       ['Everyday Canvas Tote', 'Canvas Tote', 'Canvas Messenger Bag', 'Professional Laptop Backpack', 'Minimalist Backpack', 'Casual Backpack', 'Crossbody Bag', 'Crossbody Sling Bag', 'No bag'],
       ['Structured Leather Tote', 'Minimalist Leather Tote', 'Top-Handle Bag', 'Slim Messenger Bag', 'Portfolio Bag'],
       ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag']
-=======
-      ['Canvas backpack', 'Compact satchel', 'Structured tote', 'No bag'],
-      ['Structured briefcase'],
-      []
->>>>>>> 336d3dc0315012455952219662d6886f0a222598
     ]
   }
 };
@@ -394,7 +360,7 @@ function availableChoices(key) {
   }
   if (key === 'bag' && state.style !== 'Gender-neutral styling') {
     const direction = state.style === 'Masculine styling' ? 'masculine' : 'feminine';
-    options = options.filter(([name]) => name === 'No bag' || ['neutral', direction].includes(bagAudience[name]));
+    options = options.filter(([name]) => ['neutral', direction].includes(bagAudience[name]));
   }
   if (key === 'accessories' && state.style === 'Masculine styling') {
     options = options.filter(([name]) => !['Diamond Necklace', 'Pearl Earrings', 'Pink Lightning Earrings', "Women's Leather Watch"].includes(name));
@@ -423,7 +389,7 @@ function availableChoices(key) {
 
 function nav() {
   document.querySelector('#step-nav').innerHTML = steps.map((step, index) => `
-    <button class="nav-item ${state.step === index ? 'active' : ''} ${state.step > index ? 'done' : ''}" data-step="${index}">
+    <button class="nav-item ${state.step === index ? 'active' : ''} ${state.step > index ? 'done' : ''}" data-step="${index}" ${state.step !== index && ![0, 2, 7].includes(index) ? 'disabled aria-disabled="true"' : ''}>
       <span class="nav-num">${index + 1}</span>
       <span>${step}</span>
     </button>
@@ -432,7 +398,7 @@ function nav() {
   document.querySelectorAll('.nav-item').forEach(button => {
     button.onclick = () => {
       const destination = Number(button.dataset.step);
-      if (destination <= state.step || destination === 7) go(destination);
+      if (destination === state.step || [0, 2, 7].includes(destination)) go(destination);
     };
   });
 }
@@ -469,7 +435,7 @@ function intro() {
 function masteredScreen() {
   const mastered = categories.filter(([name]) => masteredStyles.has(name));
   return `<section id="mastered-styles" class="mastered-section" aria-labelledby="mastered-heading">
-    <div class="mastered-heading"><div><h2 id="mastered-heading">Mastered Styles</h2></div><span class="mastered-count">${mastered.length} of ${categories.length}</span></div>
+    <div class="mastered-heading"><div><h2 id="mastered-heading">Mastered Styles</h2></div><span class="mastered-count">${mastered.length}/${categories.length}</span></div>
     ${mastered.length
       ? `<div class="mastered-list">${mastered.map(([name]) => {
         const outfit = masteredOutfits[name];
@@ -512,7 +478,7 @@ function continueToCategory() {
 }
 
 function categoryScreen() {
-  return `<div class="section-head"><div><h1 class="title">Pick a dress code.</h1><p class="lede">Learn what fits each level of formality, then build a look and see how your choices score.</p></div></div>
+  return `<div class="section-head"><div><h1 class="title">Pick a dress code.</h1></div></div>
     <div class="category-grid">${categories.map(([name, description]) => `
       <button class="category-card dress-code-card ${state.category === name ? 'selected' : ''}" type="button" aria-pressed="${state.category === name}" onclick="pick('category','${name}')">
         <h3>${name}</h3><p>${description}</p>
@@ -533,12 +499,8 @@ function group(label, key, options, hint) {
   return `<div class="choice-group">
     <div class="group-label"><b>${label}</b><button class="clear-choice" type="button" onclick="clearChoice('${key}')" ${hasSelection ? '' : 'disabled'}>Clear</button></div>
     <div class="choice-row">${options.map(([name, description]) => {
-<<<<<<< HEAD
-      const hasPhotoChoice = showItemImages && !(key === 'bag' && name === 'No bag');
+      const hasPhotoChoice = showItemImages;
       const photo = hasPhotoChoice ? imagePath(name) : '';
-=======
-      const photo = showItemImages ? imagePath(name) : '';
->>>>>>> 336d3dc0315012455952219662d6886f0a222598
       const displayName = choiceDisplayName(name);
       const photoClass = `outfit-photo-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
       const imageClass = hasPhotoChoice ? `choice-with-image ${photo ? '' : 'choice-image-missing'}` : '';
@@ -765,7 +727,7 @@ function personalPiece(key, name, className = '') {
   const placeholder = `<span id="piece-placeholder-${key}" class="personal-piece-placeholder" ${photo ? 'hidden' : ''} ${color ? `style="color:${color}"` : ''} aria-hidden="true"></span>`;
   const filter = `<filter id="tint-${key}" color-interpolation-filters="sRGB"><feColorMatrix id="tint-matrix-${key}" type="matrix" values="${tintMatrix(color || '#ffffff')}" /></filter>`;
   const picker = state.activeColorPiece === key
-    ? `<div class="inline-color-picker"><label for="color-input-${key}">COLOR</label><input id="color-input-${key}" type="color" value="${color || '#f4ca62'}" aria-label="Choose any color for ${name}" oninput="changePieceColor('${key}',this.value)"><code id="piece-color-value">${(color || '#f4ca62').toUpperCase()}</code></div>`
+    ? `<div class="inline-color-picker"><label for="color-input-${key}">COLOR</label><input id="color-input-${key}" type="color" value="${color || '#f4ca62'}" aria-label="Choose any color for ${name}" oninput="changePieceColor('${key}',this.value)"><code id="piece-color-value">${(color || '#f4ca62').toUpperCase()}</code><button class="color-reset" type="button" onclick="resetPieceColor('${key}')">Reset</button></div>`
     : '';
   return `<div class="personal-piece-row ${className}${selected}">
     <button class="personal-piece${selected}" type="button" aria-label="Change color of ${name}" aria-pressed="${Boolean(selected)}" onclick="selectColorPiece('${key}')">
@@ -817,7 +779,6 @@ function personalRail(key, title) {
     <button class="rail-option ${selected ? 'selected' : ''}" type="button" aria-pressed="${selected}" data-rail-action="select" data-rail-key="${key}" data-rail-value="${railValue}">
       <span class="rail-option-image ${photo ? 'has-photo' : ''}">${photo ? `<img src="${photo}" alt="${name}">` : ''}</span>
       <span class="rail-option-name">${displayName}</span>
-      <small>${key === 'accessories' && selected ? 'Remove from outfit' : selected ? 'On your outfit' : 'Add to outfit'}</small>
     </button>
     <button class="rail-arrow" type="button" aria-label="Next ${title.toLowerCase()} choice" data-rail-action="scroll" data-rail-key="${key}" data-rail-direction="1">⌄</button>
     <span class="rail-count">${index + 1} / ${options.length}</span>
@@ -845,6 +806,11 @@ function changePieceColor(key, color) {
   if (value) value.textContent = color.toUpperCase();
 }
 
+function resetPieceColor(key) {
+  delete state.pieceColors[key];
+  render();
+}
+
 function tip() {
   const tips = {
     'Business formal': 'Choose a matching suit or coordinated formal set, crisp layers, and polished shoes.',
@@ -857,7 +823,7 @@ function tip() {
 }
 
 function build() {
-  return `<div class="section-head"><div><h1 class="title">Build the outfit.</h1><p class="lede">Choose a top, or choose a one-piece dress from its own section. Some answers fit better than others; your review will explain why.</p></div></div>
+  return `<div class="section-head"><div><h1 class="title">Build the outfit.</h1></div></div>
     <div class="builder-layout"><div class="builder-panel">
       ${group('TOPS', 'top', availableChoices('top').filter(([name]) => !dressNames.includes(name)), 'Choose one')}
       ${state.style !== 'Masculine styling' ? group('DRESSES', 'top', availableChoices('dress'), 'One-piece option') : ''}
@@ -885,7 +851,7 @@ function personal() {
     ['bag', state.bag]
   ].filter(([, name]) => name && !['No separate bottom (dress)', 'No layer', 'No accessories', 'No bag'].includes(name));
   if (state.activeColorPiece && !pieces.some(([key]) => key === state.activeColorPiece)) state.activeColorPiece = null;
-  return `<div class="section-head"><div><h1 class="title">Make it your own.</h1><p class="lede">Choose an accessory or bag, then click an outfit piece to change its color.</p></div></div>
+  return `<div class="section-head"><div><h1 class="title">Make it your own.</h1></div></div>
     <div class="personal-layout">
       ${personalRail('accessories', 'ACCESSORIES')}
       <section class="personal-stage" aria-label="Your outfit. Select a piece to change its color.">
@@ -898,7 +864,6 @@ function personal() {
 }
 
 function continueToReview() {
-  if (!state.bag) state.bag = 'No bag';
   go(5);
 }
 
@@ -974,7 +939,7 @@ function review() {
     ['Layer', state.layer || 'None selected', 3],
     ['Shoes', state.shoes, 3],
     ['Accessories', state.accessories?.length ? state.accessories.join(', ') : 'None selected', 4],
-    ['Bag', state.bag || 'No bag', 4]
+    ['Bag', state.bag || 'None selected', 4]
   ];
   const customColors = Object.entries(state.pieceColors)
     .map(([key, color]) => `${formatColorKeyLabel(key)}: ${color.toUpperCase()}`)
@@ -1179,6 +1144,8 @@ function evaluate() {
         ? 'No separate bottom (dress)'
         : key === 'layer' && !state.layer
           ? 'No layer'
+          : key === 'bag' && !state.bag
+            ? 'No bag'
           : state[key];
 
     const choice = key === 'bottom' && dressNames.includes(state.top) && !state.bottom
