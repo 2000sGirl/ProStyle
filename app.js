@@ -71,6 +71,7 @@ const state = {
   accessoriesIndex: 0,
   bagIndex: 0
 };
+
 const categories = [
   ['Business formal', 'For formal board meetings, executive presentations, and industry award ceremonies.'],
   ['Business professional', 'For job interviews, client meetings, and conferences in traditional workplaces.'],
@@ -137,65 +138,217 @@ const choices = {
     ["Women's Leather Watch", 'A classic leather-strap watch']
   ],
   bag: [
-    ['Structured briefcase', 'A formal work bag'],
-    ['Structured tote', 'Polished with room for essentials'],
-    ['Compact satchel', 'A neat everyday bag'],
-    ['Canvas backpack', 'Practical and relaxed'],
+    ['Structured Briefcase', 'A polished work bag'],
+    ['Executive Briefcase', 'A professional document bag'],
+    ['Structured Leather Tote', 'A refined everyday tote'],
+    ['Minimalist Leather Tote', 'A streamlined leather tote'],
+    ['Top-Handle Bag', 'A compact, structured carryall'],
+    ['Everyday Canvas Tote', 'A lightweight everyday tote'],
+    ['Canvas Tote', 'A relaxed carryall with room for essentials'],
+    ['Slim Messenger Bag', 'A streamlined crossbody work bag'],
+    ['Canvas Messenger Bag', 'A casual messenger-style bag'],
+    ['Portfolio Bag', 'A slim bag for documents and a laptop'],
+    ['Professional Laptop Backpack', 'A polished backpack for work essentials'],
+    ['Minimalist Backpack', 'A clean, simple everyday backpack'],
+    ['Casual Backpack', 'A relaxed backpack for daily use'],
+    ['Structured Laptop Bag', 'A structured bag designed for work essentials'],
+    ['Crossbody Bag', 'A compact shoulder-to-hip bag'],
+    ['Crossbody Sling Bag', 'A casual hands-free sling bag'],
     ['No bag', 'Travel light']
   ]
 };
 
 const weights = {
-  top: 15,
-  bottom: 15,
-  layer: 15,
-  shoes: 20,
-  accessories: 17,
-  bag: 18
+  top: 14,
+  bottom: 14,
+  layer: 13,
+  shoes: 17,
+  accessories: 14,
+  bag: 14,
+  colorHarmony: 14
+};
+
+const bagAudience = {
+  'Structured Briefcase': 'feminine',
+  'Executive Briefcase': 'masculine',
+  'Structured Leather Tote': 'feminine',
+  'Minimalist Leather Tote': 'neutral',
+  'Top-Handle Bag': 'feminine',
+  'Everyday Canvas Tote': 'feminine',
+  'Canvas Tote': 'neutral',
+  'Slim Messenger Bag': 'neutral',
+  'Canvas Messenger Bag': 'masculine',
+  'Portfolio Bag': 'masculine',
+  'Professional Laptop Backpack': 'masculine',
+  'Minimalist Backpack': 'neutral',
+  'Casual Backpack': 'masculine',
+  'Structured Laptop Bag': 'neutral',
+  'Crossbody Bag': 'feminine',
+  'Crossbody Sling Bag': 'neutral'
 };
 
 const dressNames = ['Sheath dress', 'Midi dress', 'Maxi dress', 'Wrap dress', 'Shirt dress'];
 
 const rubric = {
   'Business formal': {
-    top: [['Formal shirt', 'Silk blouse', 'Sheath dress', 'Midi dress'], ['Wrap dress', 'Shirt dress', 'Maxi dress', 'Formal sweater']],
-    bottom: [['Suit trousers', 'No separate bottom (dress)'], []],
-    layer: [['Matching suit jacket'], []],
-    shoes: [['Oxfords', 'Formal heels'], ['Leather loafers']],
-    accessories: [['Diamond Necklace', 'Formal Dress Belt', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Sterling Silver Cuff Links and Tie Bar', 'Tie', "Women's Leather Watch"], ['Leather Bracelet', 'Sports Watch', 'No accessories']],
-    bag: [['Structured briefcase', 'Structured tote'], ['Compact satchel', 'No bag']]
+    top: [
+      ['Formal shirt', 'Silk blouse', 'Sheath dress', 'Midi dress'],
+      ['Wrap dress', 'Shirt dress', 'Maxi dress', 'Formal sweater'],
+      ['Fine-knit sweater', 'Polo shirt', 'Plain T-shirt', 'Graphic T-shirt']
+    ],
+    bottom: [
+      ['Suit trousers', 'No separate bottom (dress)'],
+      ['Pencil skirt'],
+      ['Midi skirt', 'Chinos', 'Skinny jeans', 'Wide-leg jeans', 'Straight-leg jeans', 'Joggers']
+    ],
+    layer: [
+      ['Matching suit jacket'],
+      ['Fine-knit cardigan'],
+      ['Cardigan', 'No layer', 'Denim jacket', 'Hoodie']
+    ],
+    shoes: [
+      ['Oxfords', 'Formal heels'],
+      ['Leather loafers', 'Dress boots'],
+      ['Ballet flats', 'Clean sneakers', 'Casual sneakers', 'Sandals']
+    ],
+    accessories: [
+      ['Diamond Necklace', 'Formal Dress Belt', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Sterling Silver Cuff Links and Tie Bar', 'Tie', "Women's Leather Watch"],
+      ['Leather Bracelet', 'No accessories'],
+      ['Sports Watch', 'Pink Lightning Earrings', 'Smiley Bracelet', 'Pizza and Taco Tie']
+    ],
+    bag: [
+      ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag', 'Structured Leather Tote'],
+      ['Minimalist Leather Tote', 'Top-Handle Bag', 'Slim Messenger Bag', 'Portfolio Bag', 'No bag'],
+      ['Everyday Canvas Tote', 'Canvas Tote', 'Canvas Messenger Bag', 'Professional Laptop Backpack', 'Minimalist Backpack', 'Casual Backpack', 'Crossbody Bag', 'Crossbody Sling Bag']
+    ]
   },
   'Business professional': {
-    top: [['Formal shirt', 'Silk blouse', 'Sheath dress', 'Midi dress'], ['Wrap dress', 'Shirt dress', 'Maxi dress', 'Fine-knit sweater', 'Formal sweater']],
-    bottom: [['Suit trousers', 'Pencil skirt', 'No separate bottom (dress)'], ['Midi skirt']],
-    layer: [['Matching suit jacket'], ['Fine-knit cardigan', 'Cardigan']],
-    shoes: [['Oxfords', 'Formal heels', 'Leather loafers'], ['Ballet flats', 'Dress boots']],
-    accessories: [['Diamond Necklace', 'Formal Dress Belt', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Sterling Silver Cuff Links and Tie Bar', 'Tie', "Women's Leather Watch"], ['Leather Bracelet', 'Sports Watch', 'Pink Lightning Earrings', 'Smiley Bracelet', 'No accessories']],
-    bag: [['Structured briefcase', 'Structured tote', 'Compact satchel'], ['Canvas backpack', 'No bag']]
+    top: [
+      ['Formal shirt', 'Silk blouse', 'Sheath dress', 'Midi dress'],
+      ['Wrap dress', 'Shirt dress', 'Maxi dress', 'Fine-knit sweater', 'Formal sweater'],
+      ['Polo shirt', 'Plain T-shirt', 'Graphic T-shirt']
+    ],
+    bottom: [
+      ['Suit trousers', 'Pencil skirt', 'No separate bottom (dress)'],
+      ['Midi skirt'],
+      ['Chinos', 'Skinny jeans', 'Wide-leg jeans', 'Straight-leg jeans', 'Joggers']
+    ],
+    layer: [
+      ['Matching suit jacket'],
+      ['Fine-knit cardigan', 'Cardigan'],
+      ['No layer', 'Denim jacket', 'Hoodie']
+    ],
+    shoes: [
+      ['Oxfords', 'Formal heels', 'Leather loafers'],
+      ['Ballet flats', 'Dress boots'],
+      ['Clean sneakers', 'Casual sneakers', 'Sandals']
+    ],
+    accessories: [
+      ['Diamond Necklace', 'Formal Dress Belt', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Sterling Silver Cuff Links and Tie Bar', 'Tie', "Women's Leather Watch"],
+      ['Leather Bracelet', 'Sports Watch', 'No accessories'],
+      ['Pink Lightning Earrings', 'Smiley Bracelet', 'Pizza and Taco Tie']
+    ],
+    bag: [
+      ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag', 'Structured Leather Tote', 'Minimalist Leather Tote'],
+      ['Top-Handle Bag', 'Slim Messenger Bag', 'Portfolio Bag', 'No bag'],
+      ['Everyday Canvas Tote', 'Canvas Tote', 'Canvas Messenger Bag', 'Professional Laptop Backpack', 'Minimalist Backpack', 'Casual Backpack', 'Crossbody Bag', 'Crossbody Sling Bag']
+    ]
   },
   'Business casual': {
-    top: [['Fine-knit sweater', 'Formal sweater', 'Polo shirt', 'Midi dress', 'Wrap dress', 'Shirt dress'], ['Formal shirt', 'Silk blouse', 'Plain T-shirt', 'Sheath dress', 'Maxi dress']],
-    bottom: [['Midi skirt', 'Chinos', 'No separate bottom (dress)'], ['Suit trousers', 'Pencil skirt', 'Skinny jeans', 'Straight-leg jeans']],
-    layer: [['Fine-knit cardigan', 'Cardigan', 'No layer'], ['Matching suit jacket', 'Denim jacket']],
-    shoes: [['Leather loafers', 'Ballet flats', 'Clean sneakers'], ['Oxfords', 'Formal heels', 'Dress boots']],
-    accessories: [['Diamond Necklace', 'Formal Dress Belt', 'Leather Bracelet', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Sports Watch', "Women's Leather Watch", 'No accessories'], ['Pink Lightning Earrings', 'Smiley Bracelet', 'Sterling Silver Cuff Links and Tie Bar', 'Tie']],
-    bag: [['Structured tote', 'Compact satchel', 'Canvas backpack', 'No bag'], ['Structured briefcase']]
+    top: [
+      ['Fine-knit sweater', 'Formal sweater', 'Polo shirt', 'Midi dress', 'Wrap dress', 'Shirt dress'],
+      ['Formal shirt', 'Silk blouse', 'Plain T-shirt', 'Sheath dress', 'Maxi dress'],
+      ['Graphic T-shirt']
+    ],
+    bottom: [
+      ['Midi skirt', 'Chinos', 'No separate bottom (dress)'],
+      ['Suit trousers', 'Pencil skirt', 'Skinny jeans', 'Straight-leg jeans'],
+      ['Wide-leg jeans', 'Joggers']
+    ],
+    layer: [
+      ['Fine-knit cardigan', 'Cardigan', 'No layer'],
+      ['Matching suit jacket', 'Denim jacket'],
+      ['Hoodie']
+    ],
+    shoes: [
+      ['Leather loafers', 'Ballet flats', 'Clean sneakers'],
+      ['Oxfords', 'Formal heels', 'Dress boots'],
+      ['Casual sneakers', 'Sandals']
+    ],
+    accessories: [
+      ['Diamond Necklace', 'Formal Dress Belt', 'Leather Bracelet', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Sports Watch', "Women's Leather Watch", 'No accessories'],
+      ['Pink Lightning Earrings', 'Smiley Bracelet', 'Sterling Silver Cuff Links and Tie Bar', 'Tie'],
+      ['Pizza and Taco Tie']
+    ],
+    bag: [
+      ['Structured Leather Tote', 'Minimalist Leather Tote', 'Everyday Canvas Tote', 'Canvas Tote', 'Top-Handle Bag', 'Crossbody Bag', 'Crossbody Sling Bag', 'Minimalist Backpack', 'No bag'],
+      ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag', 'Slim Messenger Bag', 'Canvas Messenger Bag'],
+      ['Professional Laptop Backpack', 'Casual Backpack', 'Portfolio Bag']
+    ]
   },
   'Smart casual': {
-    top: [['Fine-knit sweater', 'Formal sweater', 'Polo shirt', 'Midi dress', 'Wrap dress', 'Shirt dress', 'Maxi dress'], ['Silk blouse', 'Plain T-shirt', 'Sheath dress']],
-    bottom: [['Chinos', 'Skinny jeans', 'Midi skirt', 'No separate bottom (dress)'], ['Suit trousers', 'Pencil skirt', 'Wide-leg jeans', 'Straight-leg jeans']],
-    layer: [['Fine-knit cardigan', 'Cardigan', 'Denim jacket', 'No layer'], ['Matching suit jacket']],
-    shoes: [['Leather loafers', 'Ballet flats', 'Dress boots', 'Clean sneakers'], ['Oxfords', 'Formal heels', 'Casual sneakers']],
-    accessories: [['Diamond Necklace', 'Formal Dress Belt', 'Leather Bracelet', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Pink Lightning Earrings', 'Smiley Bracelet', 'Sports Watch', "Women's Leather Watch", 'No accessories'], ['Sterling Silver Cuff Links and Tie Bar', 'Tie']],
-    bag: [['Compact satchel', 'Structured tote', 'Canvas backpack', 'No bag'], ['Structured briefcase']]
+    top: [
+      ['Fine-knit sweater', 'Formal sweater', 'Polo shirt', 'Midi dress', 'Wrap dress', 'Shirt dress', 'Maxi dress'],
+      ['Silk blouse', 'Formal shirt', 'Plain T-shirt', 'Sheath dress'],
+      ['Graphic T-shirt']
+    ],
+    bottom: [
+      ['Chinos', 'Skinny jeans', 'Straight-leg jeans', 'Midi skirt', 'No separate bottom (dress)'],
+      ['Suit trousers', 'Pencil skirt', 'Wide-leg jeans'],
+      ['Joggers']
+    ],
+    layer: [
+      ['Fine-knit cardigan', 'Cardigan', 'Denim jacket', 'No layer'],
+      ['Matching suit jacket'],
+      ['Hoodie']
+    ],
+    shoes: [
+      ['Leather loafers', 'Ballet flats', 'Dress boots', 'Clean sneakers'],
+      ['Oxfords', 'Formal heels', 'Casual sneakers'],
+      ['Sandals']
+    ],
+    accessories: [
+      ['Diamond Necklace', 'Formal Dress Belt', 'Leather Bracelet', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Pink Lightning Earrings', 'Smiley Bracelet', 'Sports Watch', "Women's Leather Watch", 'No accessories'],
+      ['Pizza and Taco Tie', 'Tie'],
+      ['Sterling Silver Cuff Links and Tie Bar']
+    ],
+    bag: [
+      ['Structured Leather Tote', 'Minimalist Leather Tote', 'Everyday Canvas Tote', 'Canvas Tote', 'Top-Handle Bag', 'Crossbody Bag', 'Crossbody Sling Bag', 'Minimalist Backpack', 'No bag'],
+      ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag', 'Slim Messenger Bag', 'Canvas Messenger Bag'],
+      ['Professional Laptop Backpack', 'Casual Backpack', 'Portfolio Bag']
+    ]
   },
   'Workplace casual': {
-    top: [['Formal sweater', 'Polo shirt', 'Plain T-shirt', 'Shirt dress', 'Midi dress'], ['Formal shirt', 'Silk blouse', 'Fine-knit sweater', 'Graphic T-shirt', 'Sheath dress', 'Wrap dress', 'Maxi dress']],
-    bottom: [['Chinos', 'Skinny jeans', 'Wide-leg jeans', 'Straight-leg jeans', 'No separate bottom (dress)'], ['Suit trousers', 'Midi skirt', 'Joggers']],
-    layer: [['Fine-knit cardigan', 'Cardigan', 'Denim jacket', 'No layer', 'Hoodie'], ['Matching suit jacket']],
-    shoes: [['Leather loafers', 'Ballet flats', 'Clean sneakers', 'Casual sneakers'], ['Oxfords', 'Formal heels', 'Dress boots']],
-    accessories: [['Diamond Necklace', 'Formal Dress Belt', 'Leather Bracelet', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Sports Watch', "Women's Leather Watch", 'No accessories'], ['Pink Lightning Earrings', 'Smiley Bracelet', 'Sterling Silver Cuff Links and Tie Bar', 'Tie']],
-    bag: [['Canvas backpack', 'Compact satchel', 'Structured tote', 'No bag'], ['Structured briefcase']]
+    top: [
+      ['Formal sweater', 'Polo shirt', 'Plain T-shirt', 'Shirt dress', 'Midi dress'],
+      ['Formal shirt', 'Silk blouse', 'Fine-knit sweater', 'Graphic T-shirt', 'Sheath dress', 'Wrap dress', 'Maxi dress'],
+      []
+    ],
+    bottom: [
+      ['Chinos', 'Skinny jeans', 'Wide-leg jeans', 'Straight-leg jeans', 'No separate bottom (dress)'],
+      ['Suit trousers', 'Midi skirt', 'Joggers'],
+      ['Pencil skirt']
+    ],
+    layer: [
+      ['Fine-knit cardigan', 'Cardigan', 'Denim jacket', 'No layer', 'Hoodie'],
+      ['Matching suit jacket'],
+      []
+    ],
+    shoes: [
+      ['Leather loafers', 'Ballet flats', 'Clean sneakers', 'Casual sneakers'],
+      ['Oxfords', 'Formal heels', 'Dress boots', 'Sandals'],
+      []
+    ],
+    accessories: [
+      ['Diamond Necklace', 'Formal Dress Belt', 'Leather Bracelet', 'Leather Dress Belt', "Men's Leather Watch", 'Pearl Earrings', 'Pink Lightning Earrings', 'Pizza and Taco Tie', 'Smiley Bracelet', 'Sports Watch', "Women's Leather Watch", 'No accessories'],
+      ['Tie'],
+      ['Sterling Silver Cuff Links and Tie Bar']
+    ],
+    bag: [
+      ['Everyday Canvas Tote', 'Canvas Tote', 'Canvas Messenger Bag', 'Professional Laptop Backpack', 'Minimalist Backpack', 'Casual Backpack', 'Crossbody Bag', 'Crossbody Sling Bag', 'No bag'],
+      ['Structured Leather Tote', 'Minimalist Leather Tote', 'Top-Handle Bag', 'Slim Messenger Bag', 'Portfolio Bag'],
+      ['Structured Briefcase', 'Executive Briefcase', 'Structured Laptop Bag']
+    ]
   }
 };
 
@@ -205,6 +358,10 @@ function availableChoices(key) {
   let options = choices[key];
   if (key === 'dress') {
     return choices.top.filter(([name]) => dressNames.includes(name));
+  }
+  if (key === 'bag' && state.style !== 'Gender-neutral styling') {
+    const direction = state.style === 'Masculine styling' ? 'masculine' : 'feminine';
+    options = options.filter(([name]) => name === 'No bag' || ['neutral', direction].includes(bagAudience[name]));
   }
   if (key === 'accessories' && state.style === 'Masculine styling') {
     options = options.filter(([name]) => !['Diamond Necklace', 'Pearl Earrings', 'Pink Lightning Earrings', "Women's Leather Watch"].includes(name));
@@ -342,12 +499,13 @@ function group(label, key, options, hint) {
   const hasSelection = Boolean(state[key]);
   return `<div class="choice-group">
     <div class="group-label"><b>${label}</b><button class="clear-choice" type="button" onclick="clearChoice('${key}')" ${hasSelection ? '' : 'disabled'}>Clear</button></div>
-    <div class="choice-row">${options.map(([name, description], index) => {
-      const photo = showItemImages ? imagePath(name) : '';
+    <div class="choice-row">${options.map(([name, description]) => {
+      const hasPhotoChoice = showItemImages && !(key === 'bag' && name === 'No bag');
+      const photo = hasPhotoChoice ? imagePath(name) : '';
       const displayName = choiceDisplayName(name);
       const photoClass = `outfit-photo-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
-      const imageClass = showItemImages ? `choice-with-image ${photo ? '' : 'choice-image-missing'}` : '';
-      const visual = showItemImages
+      const imageClass = hasPhotoChoice ? `choice-with-image ${photo ? '' : 'choice-image-missing'}` : '';
+      const visual = hasPhotoChoice
         ? `${photo ? `<img class="choice-image ${photoClass}" src="${photo}" alt="" onerror="this.hidden=true; this.closest('.choice').classList.add('choice-image-missing')">` : ''}<span class="choice-image-placeholder" aria-hidden="true">Image unavailable</span>`
         : '';
       const choiceValue = name.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -385,7 +543,7 @@ function imagePath(name) {
     Joggers: 'Joggers Background Removed.png',
     'Sheath dress': 'Sheath Dress Background Removed.png',
     'Midi dress': 'Midi Dress Background Removed.png',
-    'Maxi dress': 'Women\'s Maxi Dress Background Removed.png',
+    'Maxi dress': "Women's Maxi Dress Background Removed.png",
     'Wrap dress': 'Wrap Dress Background Removed.png',
     'Shirt dress': 'Shirt Dress Background Removed.png',
     Hoodie: 'Hoodie Background Removed.png',
@@ -407,7 +565,23 @@ function imagePath(name) {
     'Sports Watch': 'Sports Watch Background Removed.png',
     'Sterling Silver Cuff Links and Tie Bar': 'Sterling Silver Cuff Links and Tie Bar Background Removed.png',
     'Tie': 'Tie Background Removed.png',
-    "Women's Leather Watch": "Women's Leather Watch Background Removed.png"
+    "Women's Leather Watch": "Women's Leather Watch Background Removed.png",
+    'Slim Messenger Bag': 'Gender-Neutral Slim Messenger Bag Background Removed.png',
+    'Professional Laptop Backpack': "Men's Professional Laptop Backpack Background Removed.png",
+    'Crossbody Bag': "Women's Crossbody Bag Background Removed.png",
+    'Canvas Messenger Bag': "Men's Canvas Messenger Bag Background Removed.png",
+    'Minimalist Backpack': 'Gender-Neutral Minimalist Backpack Background Removed.png',
+    'Crossbody Sling Bag': 'Gender-Neutral Crossbody Sling Bag Background Removed.png',
+    'Portfolio Bag': "Men's Portfolio Bag Background Removed.png",
+    'Structured Briefcase': "Women's Structured Briefcase Background Removed.png",
+    'Structured Leather Tote': "Women's Stuctured Leather Tote Background Removed.png",
+    'Canvas Tote': 'Gender-Neutral Canvas Tote Background Removed.png',
+    'Minimalist Leather Tote': 'Gender-Neutral Minimalist Leather Tote Background Removed.png',
+    'Executive Briefcase': "Men's Structured Briefcase Background Removed.png",
+    'Top-Handle Bag': "Women's Top-Handle Bag Background Removed.png",
+    'Everyday Canvas Tote': "Women's Canvas Tote Background Removed.png",
+    'Casual Backpack': "Men's Casual Backpack Background Removed.png",
+    'Structured Laptop Bag': 'Gender-Neutral Structured Laptop Bag Background Removed.png'
   };
 
   if (name === 'Matching suit jacket') {
@@ -597,7 +771,7 @@ function personalRail(key, title) {
     ? (state.accessories || []).length > 0
     : Boolean(state[key]);
   const selectedAccessories = key === 'accessories' && state.accessories?.length
-    ? `<div class="selected-accessories"><b>In your outfit</b><span>${state.accessories.map(name => `<span class="selected-accessory">${name}</span>`).join('')}</span></div>`
+    ? `<div class="selected-accessories"><b>In your outfit</b><span>${state.accessories.map(itemName => `<span class="selected-accessory">${itemName}</span>`).join('')}</span></div>`
     : '';
   const railValue = name.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   return `<aside class="personal-rail">
@@ -666,11 +840,13 @@ function continueToPersonal() {
 
 function personal() {
   const pieces = [
-    ['top', state.top], ['bottom', state.bottom], ['layer', state.layer],
+    ['top', state.top],
+    ['bottom', state.bottom],
+    ['layer', state.layer],
     ['shoes', state.shoes],
     ...(state.accessories || []).map(name => [accessoryColorKey(name), name]),
     ['bag', state.bag]
-  ].filter(([key, name]) => name && !['No separate bottom (dress)', 'No layer', 'No accessories', 'No bag'].includes(name));
+  ].filter(([, name]) => name && !['No separate bottom (dress)', 'No layer', 'No accessories', 'No bag'].includes(name));
   if (state.activeColorPiece && !pieces.some(([key]) => key === state.activeColorPiece)) state.activeColorPiece = null;
   return `<div class="section-head"><div><h1 class="title">Make it your own.</h1><p class="lede">Choose an accessory or bag, then click an outfit piece to change its color.</p></div></div>
     <div class="personal-layout">
@@ -685,9 +861,71 @@ function personal() {
 }
 
 function continueToReview() {
-  const missing = ['accessories', 'bag'].filter(key => !state[key]);
-  if (missing.length) return;
+  if (!state.bag) state.bag = 'No bag';
   go(5);
+}
+
+function hexToHsl(hex) {
+  const clean = hex.replace('#', '');
+  const r = parseInt(clean.slice(0, 2), 16) / 255;
+  const g = parseInt(clean.slice(2, 4), 16) / 255;
+  const b = parseInt(clean.slice(4, 6), 16) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  let h = 0;
+  let s = 0;
+
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r:
+        h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        break;
+      case g:
+        h = ((b - r) / d + 2) / 6;
+        break;
+      default:
+        h = ((r - g) / d + 4) / 6;
+    }
+  }
+  return {
+    h: Math.round(h * 360),
+    s: Math.round(s * 100),
+    l: Math.round(l * 100)
+  };
+}
+
+function hueDistance(a, b) {
+  const diff = Math.abs(a - b) % 360;
+  return diff > 180 ? 360 - diff : diff;
+}
+
+function activeOutfitPieces() {
+  return [
+    ['top', state.top],
+    ['bottom', dressNames.includes(state.top) ? null : state.bottom],
+    ['layer', state.layer && state.layer !== 'No layer' ? state.layer : null],
+    ['shoes', state.shoes],
+    ...(state.accessories || []).map(name => [accessoryColorKey(name), name]),
+    ['bag', state.bag && state.bag !== 'No bag' ? state.bag : null]
+  ].filter(([, name]) => name && name !== 'No separate bottom (dress)');
+}
+
+function formatColorKeyLabel(key) {
+  if (key.startsWith('accessory-')) {
+    const match = (state.accessories || []).find(name => accessoryColorKey(name) === key);
+    return match || key.replace('accessory-', '');
+  }
+  const labels = {
+    top: choiceDisplayName(state.top) || 'Top',
+    bottom: state.bottom || 'Bottom',
+    layer: state.layer || 'Layer',
+    shoes: state.shoes || 'Shoes',
+    bag: state.bag || 'Bag'
+  };
+  return labels[key] || key;
 }
 
 function review() {
@@ -699,10 +937,10 @@ function review() {
     ['Layer', state.layer || 'None selected', 3],
     ['Shoes', state.shoes, 3],
     ['Accessories', state.accessories?.length ? state.accessories.join(', ') : 'None selected', 4],
-    ['Bag', state.bag, 4]
+    ['Bag', state.bag || 'No bag', 4]
   ];
   const customColors = Object.entries(state.pieceColors)
-    .map(([key, color]) => `${key}: ${color.toUpperCase()}`)
+    .map(([key, color]) => `${formatColorKeyLabel(key)}: ${color.toUpperCase()}`)
     .join(' · ');
   if (customColors) rows.splice(6, 0, ['Custom piece colors', customColors, 4]);
   return `<div class="section-head"><div><h1 class="title">Review your choices.</h1><p class="lede">Check your outfit before scoring it against ${state.category.toLowerCase()} guidelines.</p></div></div>
@@ -712,37 +950,206 @@ function review() {
     <div class="bottom-actions"><button class="text-btn" onclick="go(4)">← Keep styling</button><button class="btn btn-primary" onclick="go(6)">Score my outfit <span>→</span></button></div>`;
 }
 
+function evaluateAccessories(ideal, acceptable) {
+  const selections = state.accessories || [];
+  if (!selections.length) {
+    const baseLevel = ideal.includes('No accessories') ? 'correct' : acceptable.includes('No accessories') ? 'partial' : 'wrong';
+    const basePoints = baseLevel === 'correct' ? weights.accessories : baseLevel === 'partial' ? Math.round(weights.accessories * 0.55) : 0;
+    return {
+      key: 'accessories',
+      choice: 'No accessories',
+      level: baseLevel,
+      points: basePoints,
+      weight: weights.accessories,
+      status: baseLevel === 'correct' ? 'Right for this dress code' : baseLevel === 'partial' ? 'Could work' : 'Not a fit',
+      explanation: baseLevel === 'correct'
+        ? `Keeping accessories minimal works well for ${state.category.toLowerCase()}.`
+        : `Adding a simple piece like ${ideal[0]} elevates ${state.category.toLowerCase()}.`
+    };
+  }
+
+  const fractions = selections.map(name => (ideal.includes(name) ? 1 : acceptable.includes(name) ? 0.55 : 0));
+  let multiplier = 1;
+  const notes = [];
+
+  if (selections.length > 3) {
+    multiplier -= 0.25;
+    notes.push('More than 3 accessories can feel cluttered—try editing down to 2 or 3.');
+  }
+
+  const watchCount = selections.filter(name => name.includes('Watch')).length;
+  const beltCount = selections.filter(name => name.includes('Belt')).length;
+  const earringCount = selections.filter(name => name.includes('Earrings')).length;
+  const tieCount = selections.filter(name => name.includes('Tie') && !name.includes('Tie Bar')).length;
+
+  if (watchCount > 1 || beltCount > 1 || earringCount > 1 || tieCount > 1) {
+    multiplier -= 0.35;
+    notes.push('Avoid doubling up on the same accessory type (such as two watches or two belts).');
+  }
+
+  const hasTie = selections.some(name => ['Tie', 'Pizza and Taco Tie'].includes(name));
+  const collaredTops = ['Formal shirt', 'Polo shirt', 'Shirt dress'];
+  if (hasTie && !collaredTops.includes(state.top)) {
+    multiplier -= 0.35;
+    notes.push('A tie needs a collared shirt (like a Formal shirt or Polo shirt) to sit properly.');
+  }
+
+  if (selections.includes('Sterling Silver Cuff Links and Tie Bar') && state.top !== 'Formal shirt') {
+    multiplier -= 0.3;
+    notes.push('Cuff links and a tie bar are designed for a formal button-down shirt.');
+  }
+
+  const rawAvg = fractions.reduce((sum, f) => sum + f, 0) / fractions.length;
+  const finalFraction = Math.max(0, Math.min(1, rawAvg * Math.max(0.25, multiplier)));
+  const points = Math.round(weights.accessories * finalFraction);
+
+  let level = 'wrong';
+  if (finalFraction >= 0.92 && fractions.every(f => f === 1)) level = 'correct';
+  else if (finalFraction >= 0.45) level = 'partial';
+
+  const status = level === 'correct' ? 'Right for this dress code' : level === 'partial' ? 'Could work' : 'Not a fit';
+  const defaultTip = level === 'correct'
+    ? `Your accessories are well-balanced and fit ${state.category.toLowerCase()}.`
+    : level === 'partial'
+      ? `These accessories can work, though ${ideal[0]} is a more typical choice here.`
+      : `One or more accessories clash with ${state.category.toLowerCase()}. Try ${ideal[0]} instead.`;
+
+  return {
+    key: 'accessories',
+    choice: selections.join(', '),
+    level,
+    points,
+    weight: weights.accessories,
+    status,
+    explanation: notes.length ? notes.join(' ') : defaultTip
+  };
+}
+
+function evaluateColorHarmony() {
+  const pieces = activeOutfitPieces();
+  const coloredPieces = pieces
+    .filter(([key]) => state.pieceColors[key])
+    .map(([key, name]) => ({
+      key,
+      name,
+      label: formatColorKeyLabel(key),
+      hex: state.pieceColors[key],
+      hsl: hexToHsl(state.pieceColors[key])
+    }));
+
+  if (!coloredPieces.length) {
+    return {
+      key: 'colorHarmony',
+      choice: 'Original catalog palette',
+      level: 'correct',
+      points: weights.colorHarmony,
+      weight: weights.colorHarmony,
+      status: 'Right for this dress code',
+      explanation: 'Balanced, classic tones with no clashing accents.'
+    };
+  }
+
+  let penalty = 0;
+  const notes = [];
+  const isFormal = ['Business formal', 'Business professional'].includes(state.category);
+
+  // 1. Suit jacket & suit trousers color match check
+  if (state.layer === 'Matching suit jacket' && state.bottom === 'Suit trousers') {
+    const jacketHex = state.pieceColors.layer;
+    const trouserHex = state.pieceColors.bottom;
+    if (Boolean(jacketHex) !== Boolean(trouserHex)) {
+      penalty += 0.45;
+      notes.push('A matching suit jacket and suit trousers should stay the same color—recolor both or reset one.');
+    } else if (jacketHex && trouserHex) {
+      const j = hexToHsl(jacketHex);
+      const t = hexToHsl(trouserHex);
+      if (hueDistance(j.h, t.h) > 15 || Math.abs(j.l - t.l) > 12 || Math.abs(j.s - t.s) > 18) {
+        penalty += 0.45;
+        notes.push('Your suit jacket and suit trousers have mismatched colors; keep a matching suit uniform in hue and tone.');
+      }
+    }
+  }
+
+  // 2. Formality vs. saturation check
+  const brightGarments = coloredPieces.filter(item => {
+    const isAccessory = item.key.startsWith('accessory-');
+    return !isAccessory && item.hsl.s > 60 && item.hsl.l >= 30 && item.hsl.l <= 78;
+  });
+
+  if (isFormal && brightGarments.length > 0) {
+    penalty += 0.45 * brightGarments.length;
+    notes.push(`${brightGarments[0].label} is too bright for ${state.category.toLowerCase()}—stick to muted neutrals or deep, low-saturation tones.`);
+  } else if (!isFormal && brightGarments.length >= 3) {
+    penalty += 0.35;
+    notes.push('Three or more bright colors compete with each other—anchor the look with neutrals and keep 1–2 accent pieces.');
+  }
+
+  // 3. Hue cohesion across all colored pieces (S > 28% counts as a chromatic hue)
+  const chromatic = coloredPieces.filter(item => item.hsl.s > 28 && item.hsl.l > 14 && item.hsl.l < 90);
+  const distinctHueGroups = [];
+  for (const item of chromatic) {
+    if (!distinctHueGroups.some(groupHue => hueDistance(groupHue, item.hsl.h) <= 35)) {
+      distinctHueGroups.push(item.hsl.h);
+    }
+  }
+  if (distinctHueGroups.length >= 3) {
+    penalty += 0.4;
+    notes.push('Too many competing hues across your pieces—stick to one main color family plus neutrals.');
+  }
+
+  // 4. Low-contrast identical top & bottom (non-suit)
+  if (state.pieceColors.top && state.pieceColors.bottom && state.bottom !== 'Suit trousers') {
+    const topHsl = hexToHsl(state.pieceColors.top);
+    const botHsl = hexToHsl(state.pieceColors.bottom);
+    if (hueDistance(topHsl.h, botHsl.h) <= 12 && Math.abs(topHsl.l - botHsl.l) <= 8 && Math.abs(topHsl.s - botHsl.s) <= 12) {
+      penalty += 0.25;
+      notes.push('Your top and bottom are nearly identical in tone—vary their lightness for cleaner visual contrast.');
+    }
+  }
+
+  const ratio = Math.max(0, 1 - penalty);
+  const points = Math.round(weights.colorHarmony * ratio);
+  const level = ratio >= 0.9 ? 'correct' : ratio >= 0.45 ? 'partial' : 'wrong';
+  const status = level === 'correct' ? 'Right for this dress code' : level === 'partial' ? 'Could work' : 'Not a fit';
+  const choiceSummary = coloredPieces.map(item => `${item.label} (${item.hex.toUpperCase()})`).join(', ');
+
+  return {
+    key: 'colorHarmony',
+    choice: choiceSummary,
+    level,
+    points,
+    weight: weights.colorHarmony,
+    status,
+    explanation: notes.length
+      ? notes.join(' ')
+      : `Your custom colors harmonize well and fit ${state.category.toLowerCase()} expectations.`
+  };
+}
+
 function evaluate() {
   const profile = rubric[state.category];
-  return Object.keys(weights).map(key => {
+  const slotEvaluations = ['top', 'bottom', 'layer', 'shoes', 'accessories', 'bag'].map(key => {
     const [ideal, acceptable] = profile[key];
-    if (key === 'accessories' && state.accessories?.length) {
-      const selections = state.accessories;
-      const fractions = selections.map(name => ideal.includes(name) ? 1 : acceptable.includes(name) ? 0.55 : 0);
-      const points = Math.round(weights[key] * fractions.reduce((sum, fraction) => sum + fraction, 0) / fractions.length);
-      const level = fractions.every(fraction => fraction === 1) ? 'correct'
-        : fractions.every(fraction => fraction > 0) ? 'partial' : 'wrong';
-      const status = level === 'correct' ? 'Right for this dress code' : level === 'partial' ? 'Could work' : 'Not a fit';
-      const explanation = level === 'correct'
-        ? `Each accessory is a strong match for ${state.category.toLowerCase()}.`
-        : level === 'partial'
-          ? `These accessories can work, though ${ideal[0]} is a more typical choice here.`
-          : `One or more accessories are outside the expected range. Try ${ideal[0]} instead.`;
-      return { key, choice: selections.join(', '), level, points, weight: weights[key], status, explanation };
+
+    if (key === 'accessories') {
+      return evaluateAccessories(ideal, acceptable);
     }
+
     const rawScoringChoice = state[key];
     const scoringChoice = key === 'top' && ["Men's Formal Sweater", "Women's Formal Sweater"].includes(rawScoringChoice)
       ? 'Formal sweater'
       : key === 'bottom' && dressNames.includes(state.top) && !state.bottom
-      ? 'No separate bottom (dress)'
-      : key === 'layer' && !state.layer
-        ? 'No layer'
-        : key === 'accessories' && !(state.accessories || []).length ? 'No accessories' : state[key];
+        ? 'No separate bottom (dress)'
+        : key === 'layer' && !state.layer
+          ? 'No layer'
+          : state[key];
+
     const choice = key === 'bottom' && dressNames.includes(state.top) && !state.bottom
       ? 'Included in dress'
       : key === 'layer' && !state.layer
         ? 'No layer'
-        : key === 'accessories' && !(state.accessories || []).length ? 'No accessories' : state[key] || 'Nothing selected';
+        : state[key] || 'Nothing selected';
+
     let level = 'wrong';
     let points = 0;
     let status = 'Not a fit';
@@ -761,38 +1168,62 @@ function evaluate() {
       ? `Strong match for ${state.category.toLowerCase()}.`
       : level === 'partial'
         ? `This can work in some workplaces, but ${ideal[0]} is a more typical choice here.`
-        : `Usually outside the expected range. Try ${ideal[0]} instead.`;
+        : `Usually outside the expected range for ${state.category.toLowerCase()}. Try ${ideal[0]} instead.`;
 
-    return { key, choice: choiceDisplayName(choice), level, points, weight: weights[key], status, explanation };
+    return {
+      key,
+      choice: choiceDisplayName(choice),
+      level,
+      points,
+      weight: weights[key],
+      status,
+      explanation
+    };
   });
+
+  return [...slotEvaluations, evaluateColorHarmony()];
 }
 
 function results() {
   const evaluations = evaluate();
   const score = evaluations.reduce((total, item) => total + item.points, 0);
   const dressKeys = ['top', 'bottom', 'layer', 'shoes'];
-  const finishKeys = ['accessories', 'bag'];
+  const finishKeys = ['accessories', 'bag', 'colorHarmony'];
   const dressScore = evaluations.filter(item => dressKeys.includes(item.key)).reduce((sum, item) => sum + item.points, 0);
   const finishScore = evaluations.filter(item => finishKeys.includes(item.key)).reduce((sum, item) => sum + item.points, 0);
   const flagged = evaluations.filter(item => item.level !== 'correct').length;
+
   if (score === 100) saveMasteredStyle(state.category);
-  const title = score === 100 ? 'Every choice fits the dress code.' : 'Here’s what to adjust.';
+
+  const title = score === 100 ? 'Every choice and color fits the dress code.' : 'Here’s what to adjust.';
   const nextStep = evaluations.find(item => item.level !== 'correct');
   const nextPractice = score === 100
-    ? `You matched every choice to ${state.category.toLowerCase()}. Try another dress code and see what changes.`
-    : `Start with your ${nextStep.key}: try ${rubric[state.category][nextStep.key][0][0]}. Then review the remaining flagged choices.`;
+    ? `You matched every piece and color to ${state.category.toLowerCase()}. Try another dress code and see what changes.`
+    : nextStep.key === 'colorHarmony'
+      ? `Review your color palette: ${nextStep.explanation}`
+      : `Start with your ${nextStep.key}: try ${rubric[state.category][nextStep.key][0][0]}. Then review the remaining flagged choices.`;
+
+  const keyLabels = {
+    top: 'Top',
+    bottom: 'Bottom',
+    layer: 'Layer',
+    shoes: 'Shoes',
+    accessories: 'Accessories',
+    bag: 'Bag',
+    colorHarmony: 'Color harmony'
+  };
 
   return `<div class="score-head"><div class="score-ring" style="--score-deg:${score * 3.6}deg"><div><strong>${score}</strong><span>OUT OF 100</span></div></div>
-      <div><h1 class="title">${title}</h1><p class="lede">Each outfit choice was checked against ${state.category.toLowerCase()} guidelines. A perfect score requires every choice to be a strong fit.</p></div>
+      <div><h1 class="title">${title}</h1><p class="lede">Each outfit piece and custom color was checked against ${state.category.toLowerCase()} guidelines. A perfect score requires every choice and color to fit.</p></div>
     </div>
     <div class="score-grid">
-      <article class="score-card"><div class="score-card-top"><h3>Clothing and shoes</h3></div><strong>${dressScore} / 65</strong><p>Fit of your top, bottom, layer, and shoes.</p></article>
-      <article class="score-card"><div class="score-card-top"><h3>Finishing touches</h3></div><strong>${finishScore} / 35</strong><p>Accessories and bag for this dress code.</p></article>
+      <article class="score-card"><div class="score-card-top"><h3>Clothing and shoes</h3></div><strong>${dressScore} / 58</strong><p>Fit of your top, bottom, layer, and shoes.</p></article>
+      <article class="score-card"><div class="score-card-top"><h3>Finishing &amp; color</h3></div><strong>${finishScore} / 42</strong><p>Accessories, bag, and color harmony.</p></article>
       <article class="score-card"><div class="score-card-top"><h3>Choices to revisit</h3></div><strong>${flagged}</strong><p>${evaluations.filter(item => item.level === 'wrong').length} not a fit · ${evaluations.filter(item => item.level === 'partial').length} could work</p></article>
     </div>
     <div class="feedback-list" aria-label="Feedback for each outfit choice">
       ${evaluations.map(item => `<div class="feedback-row">
-        <div class="feedback-copy"><label>${item.key}</label><b>${item.choice}</b><p>${item.explanation}</p></div>
+        <div class="feedback-copy"><label>${keyLabels[item.key] || item.key}</label><b>${item.choice}</b><p>${item.explanation}</p></div>
         <span class="feedback-status ${item.level}">${item.status}</span>
       </div>`).join('')}
     </div>

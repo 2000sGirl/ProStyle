@@ -140,7 +140,7 @@ body {
 }
 
 .topbar-nav::-webkit-scrollbar {
-  height: 8px;
+  height: 4px;
 }
 
 .topbar-nav::-webkit-scrollbar-track {
@@ -149,7 +149,6 @@ body {
 }
 
 .topbar-nav::-webkit-scrollbar-thumb {
-  border: 1px solid var(--surface);
   border-radius: 999px;
   background: var(--accent);
 }
