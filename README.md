@@ -1,32 +1,40 @@
 # ProStyle
 
-ProStyle uses the Sunshine & Sky palette: warm vanilla surfaces, bright blue navigation, tangerine accents, and lemon highlights. It is a responsive, browser-based learning prototype for practicing what to wear in common business settings. It currently runs without a framework, package manager, or backend so the learning flow can be reviewed before choosing a production stack.
+ProStyle is a browser-based styling lesson that helps people practice choosing outfits for common workplace dress codes. It is a static app built with HTML, CSS, and JavaScript; it does not need a package manager, backend, or account.
 
-## Run locally
+## Open the app
 
-Open `index.html` in a modern browser. The prototype uses plain HTML, CSS, and JavaScript; the only external request is Google Fonts, with system sans-serif fallbacks included.
+To run it locally, open `index.html` in a modern browser. The app uses relative paths for its stylesheet, JavaScript, logo, and clothing photos, so keep those files and folders together.
 
-## Learning flow
+To publish with GitHub Pages, set the Pages source to the branch and folder containing `index.html`. That published folder should also contain `app.js`, `styles.css`, `ProStyle Logo.png`, and the `Clothing Images/` folder.
 
-1. Welcome and lesson introduction.
-2. Choose a styling direction for the outfit examples (masculine, feminine, or gender-neutral).
-3. Choose business formal, business professional, business casual, smart casual, or workplace casual.
-4. Build an outfit from styling-direction-aware tops, bottoms, layers, and shoes. Feminine and gender-neutral styling show sheath, midi, wrap, and shirt dresses in their own Dresses section; masculine styling uses a trouser-focused selection.
-5. Personalize the color direction, accessories, and bag.
-6. Review and edit each choice.
-7. Receive a score and a fit rating for every choice.
+## Lesson flow
 
-Each dress code has a scoring rubric with strong-fit, workable, and mismatched choices. Partial credit is available, but a score of 100 requires every selection to be a strong fit. The feedback explains mismatches and suggests a better option. Workplace norms can vary, especially for casual dress codes.
+The lesson has eight screens:
 
-Selections update the outfit preview and feedback. Lesson progress and outfit data are held in browser memory and reset when the page reloads. There is no account, persistence, or server-side scoring yet.
+1. **The Brief** — introduces the lesson.
+2. **Choose a Style** — select masculine, feminine, or gender-neutral styling.
+3. **Choose a Dress Code** — choose Business Formal, Business Professional, Business Casual, Smart Casual, or Workplace Casual. Each option includes event examples.
+4. **Build Your Outfit** — choose tops or a dress, bottoms, an optional layer, and shoes. A dress can be selected without choosing separate pants or a skirt. Selecting a bottom after a dress removes the dress.
+5. **Make It Your Own** — add multiple accessories, optionally add a bag, and recolor outfit pieces. Click outside a selected piece to close its color controls; use **Reset** to restore that piece's original color.
+6. **Review Your Look** — review choices and return to edit them.
+7. **Your Results** — see the score and feedback for the outfit.
+8. **Mastered Styles** — revisit dress codes completed with a perfect score, along with the outfits used.
 
-## Clothing photo sources
+The step header can be collapsed to make more room for the outfit preview. The step navigation restricts skipping ahead; The Brief, Choose a Dress Code, and Mastered Styles remain directly accessible.
 
-The outfit collage uses the matching photos in `Clothing Images/` when available. Uploaded tops, skirts, dresses, and feminine-style suit trousers are matched to their image files. Other choices show a “Photo coming soon” placeholder until a matching photo is added.
+## Scoring and saved progress
 
-When adding more Gemini images, save them in `Clothing Images/` with the item name in the filename (for example, `Structured blazer.jpeg`) and tell Codex which option they represent if the filename differs from the app label.
+The score is out of 100 points: clothing and shoes contribute up to 58 points, and finishing touches and color contribute up to 42 points. Results explain choices that fit, could work, or should be reconsidered. A perfect score records that dress code as mastered and saves an example of the outfit.
 
-- [White T-shirt](https://commons.wikimedia.org/wiki/File:White-tshirt.jpg) by Paulinaela — CC0 1.0.
-- [Penny loafer](https://commons.wikimedia.org/wiki/File:A_Penny_Loafer.jpg) by Wikipedia-ce — CC0 1.0.
-- [Clothing flat lay](https://commons.wikimedia.org/wiki/File:Clothing_flatlay_(Unsplash).jpg) by NordWood Themes — CC0 1.0. The trousers and ankle boots in the collage are crops from this photo.
-- [Tooled leather handbag](https://commons.wikimedia.org/wiki/File:Tooled_leather_handbag_by_N._Raddi,_late_1930s-early_1940s_01.jpg), RISD Museum photographer — CC0 1.0.
+Mastered dress codes and their outfit examples are stored in the browser's `localStorage` on the current device. Current outfit selections are held in memory and reset when the page reloads. There is no account or server-side storage.
+
+## Images and files
+
+- `index.html` — app page and entry point.
+- `styles.css` — layout, colors, and responsive styles.
+- `app.js` — lesson content, outfit choices, interactions, and scoring.
+- `ProStyle Logo.png` — brand logo used in the app.
+- `Clothing Images/` — product images used in the outfit choices and previews.
+
+If an image does not load, check that its filename matches the mapping in `app.js` and that its relative path and capitalization match exactly. GitHub Pages paths are case-sensitive.
