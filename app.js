@@ -496,16 +496,17 @@ function continueToBuild() {
 function group(label, key, options, hint) {
   const showItemImages = ['top', 'bottom', 'layer', 'shoes', 'accessories', 'bag'].includes(key);
   const hasSelection = Boolean(state[key]);
-  return `<div class="choice-group">
+  return `<div class="choice-group choice-group-${key}">
     <div class="group-label"><b>${label}</b><button class="clear-choice" type="button" onclick="clearChoice('${key}')" ${hasSelection ? '' : 'disabled'}>Clear</button></div>
     <div class="choice-row">${options.map(([name, description]) => {
       const hasPhotoChoice = showItemImages;
       const photo = hasPhotoChoice ? imagePath(name) : '';
       const displayName = choiceDisplayName(name);
       const photoClass = `outfit-photo-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+      const productImageClass = name === 'Sandals' && state.style !== 'Feminine styling' ? 'mens-sandal-choice' : '';
       const imageClass = hasPhotoChoice ? `choice-with-image ${photo ? '' : 'choice-image-missing'}` : '';
       const visual = hasPhotoChoice
-        ? `${photo ? `<img class="choice-image ${photoClass}" src="${photo}" alt="" onerror="this.hidden=true; this.closest('.choice').classList.add('choice-image-missing')">` : ''}<span class="choice-image-placeholder" aria-hidden="true">Image unavailable</span>`
+        ? `${photo ? `<img class="choice-image ${photoClass} ${productImageClass}" src="${photo}" alt="" onerror="this.hidden=true; this.closest('.choice').classList.add('choice-image-missing')">` : ''}<span class="choice-image-placeholder" aria-hidden="true">Image unavailable</span>`
         : '';
       const choiceValue = name.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
       return `<button class="choice ${imageClass} ${state[key] === name ? 'selected' : ''}" aria-pressed="${state[key] === name}" data-choice-key="${key}" data-choice-value="${choiceValue}">
@@ -521,6 +522,7 @@ function group(label, key, options, hint) {
 function choiceDisplayName(name) {
   if (name === "Men's Formal Sweater") return 'Classic Cable-Knit Sweater';
   if (name === "Women's Formal Sweater") return 'Braided Cable-Knit Sweater';
+  if (name === "Women's Leather Watch") return 'Leather Watch';
   return name;
 }
 
@@ -696,10 +698,20 @@ function preview() {
     collagePiece(state.shoes, 'piece-shoes', 'shoes'),
     ...(state.accessories || []).map(name => collagePiece(name, 'piece-accessory', accessoryColorKey(name))),
     state.bag !== 'No bag' ? collagePiece(state.bag, 'piece-bag', 'bag') : ''
-  ].filter(Boolean).join('');
+  ].filter(Boolean);
+  const extras = (state.accessories || []).length + (state.bag && state.bag !== 'No bag' ? 1 : 0);
+  const previewRows = isDress
+    ? Math.max(state.shoes ? 2 : 1, 2 + Math.ceil(extras / 2))
+    : Math.max(3, 3 + Math.ceil(extras / 2));
+  const compactViewport = window.innerWidth <= 600;
+  const boardHeight = Math.min(window.innerHeight * (compactViewport ? 0.62 : 0.68), compactViewport ? 480 : 600);
+  const imageHeight = Math.max(54, Math.min(180, Math.floor((boardHeight / previewRows) * 0.88)));
+  const layerClass = state.layer && state.layer !== 'No layer' ? 'has-layer' : '';
+  const dressClass = isDress ? 'has-dress' : '';
+  const styleClass = state.style === 'Masculine styling' ? 'mens-style' : '';
   return `<aside class="preview-card">
     <div class="preview-top"><span>YOUR OUTFIT</span></div>
-    <div class="outfit-collage">${pieces || '<div class="collage-empty">Choose clothing pieces to start your collage.</div>'}</div>
+    <div class="outfit-collage ${layerClass} ${dressClass} ${styleClass}" style="--preview-rows:${previewRows};--preview-image-height:${imageHeight}px">${pieces.join('') || '<div class="collage-empty">Choose clothing pieces to start your collage.</div>'}</div>
     <div class="look-caption"><b>${state.category.replace(/\b\w/g, letter => letter.toUpperCase())}</b></div>
   </aside>`;
 }
@@ -774,15 +786,17 @@ function personalRail(key, title) {
     : '';
   const railValue = name.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   return `<aside class="personal-rail">
-    <div class="personal-rail-head"><h2>${title}</h2><button class="clear-choice" type="button" onclick="clearChoice('${key}')" ${hasSelection ? '' : 'disabled'}>Clear</button></div>
-    <button class="rail-arrow" type="button" aria-label="Previous ${title.toLowerCase()} choice" data-rail-action="scroll" data-rail-key="${key}" data-rail-direction="-1">⌃</button>
-    <button class="rail-option ${selected ? 'selected' : ''}" type="button" aria-pressed="${selected}" data-rail-action="select" data-rail-key="${key}" data-rail-value="${railValue}">
-      <span class="rail-option-image ${photo ? 'has-photo' : ''}">${photo ? `<img src="${photo}" alt="${name}">` : ''}</span>
-      <span class="rail-option-name">${displayName}</span>
-    </button>
-    <button class="rail-arrow" type="button" aria-label="Next ${title.toLowerCase()} choice" data-rail-action="scroll" data-rail-key="${key}" data-rail-direction="1">⌄</button>
-    <span class="rail-count">${index + 1} / ${options.length}</span>
-    ${selectedAccessories}
+    <div class="personal-rail-head"><h2>${title}</h2></div>
+    <div class="rail-picker-controls">
+      <button class="rail-arrow" type="button" aria-label="Previous ${title.toLowerCase()} choice" data-rail-action="scroll" data-rail-key="${key}" data-rail-direction="-1">⌃</button>
+      <button class="rail-option ${selected ? 'selected' : ''}" type="button" aria-pressed="${selected}" data-rail-action="select" data-rail-key="${key}" data-rail-value="${railValue}">
+        <span class="rail-option-image ${photo ? 'has-photo' : ''}">${photo ? `<img src="${photo}" alt="${name}">` : ''}</span>
+        <span class="rail-option-name">${displayName}</span>
+      </button>
+      <button class="rail-arrow" type="button" aria-label="Next ${title.toLowerCase()} choice" data-rail-action="scroll" data-rail-key="${key}" data-rail-direction="1">⌄</button>
+      <span class="rail-count">${index + 1} / ${options.length}</span>
+    </div>
+    <div class="personal-rail-footer">${selectedAccessories}<button class="clear-choice" type="button" onclick="clearChoice('${key}')" ${hasSelection ? '' : 'disabled'}>Clear</button></div>
   </aside>`;
 }
 
@@ -945,7 +959,7 @@ function review() {
     .map(([key, color]) => `${formatColorKeyLabel(key)}: ${color.toUpperCase()}`)
     .join(' · ');
   if (customColors) rows.splice(6, 0, ['Custom piece colors', customColors, 4]);
-  return `<div class="section-head"><div><h1 class="title">Review your choices.</h1><p class="lede">Check your outfit before scoring it against ${state.category.toLowerCase()} guidelines.</p></div></div>
+  return `<div class="section-head"><div><h1 class="title">Review your choices.</h1></div></div>
     <div class="review-grid"><div class="review-list">${rows.map(([label, value, destination]) => `
       <div class="review-row"><div><label>${label}</label><b>${value}</b></div><button class="edit-btn" onclick="go(${destination})">Edit</button></div>`).join('')}
     </div><div>${preview()}</div></div>
@@ -1335,6 +1349,29 @@ function render() {
     button.addEventListener('click', () => pick(button.dataset.choiceKey, button.dataset.choiceValue));
   });
 }
+
+document.addEventListener('click', event => {
+  if (state.step !== 4 || !state.activeColorPiece) return;
+  if (event.target.closest('.personal-piece-row')) return;
+  state.activeColorPiece = null;
+  render();
+});
+
+document.querySelector('#step-nav-toggle').addEventListener('click', event => {
+  const button = event.currentTarget;
+  const topbar = document.querySelector('.topbar');
+  const collapsed = topbar.classList.toggle('is-collapsed');
+  topbar.classList.remove('is-revealed');
+  button.setAttribute('aria-expanded', String(!collapsed));
+  button.textContent = collapsed ? 'Show Header' : 'Hide Header';
+});
+
+document.addEventListener('pointerdown', event => {
+  const topbar = document.querySelector('.topbar');
+  if (event.pointerType === 'touch' && topbar.classList.contains('is-collapsed') && event.clientY <= 16) {
+    topbar.classList.add('is-revealed');
+  }
+});
 
 progress();
 render();
